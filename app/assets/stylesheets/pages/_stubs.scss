@@ -1,0 +1,163 @@
+// Ticket stubs (ticket_stubs#index and #edit): ratings seen at the cinema,
+// drawn as paper cinema tickets with a perforated tear-off end.
+$s-ink: #161616;   // page background, also used to cut the notches
+$s-paper-ink: #1d1a12;
+$s-gold: #f2b632;
+$s-panel: #222222;
+$s-line: #3a3a3a;
+$s-muted: #a7a7a7;
+$s-mono: "Courier New", Courier, monospace;
+
+.stub-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.stub-year {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: $s-panel;
+  border: 1px solid $s-line;
+  color: $s-muted;
+  font-size: 14px;
+  text-decoration: none;
+  &:hover, &:focus-visible { color: #fff; border-color: $s-gold; }
+  &[aria-current="page"] { background: $s-gold; border-color: $s-gold; color: $s-ink; font-weight: 600; }
+}
+
+.stub-list { display: flex; flex-direction: column; gap: 16px; }
+.stub-row { display: flex; flex-direction: column; gap: 6px; }
+.stub-edit {
+  align-self: flex-end;
+  font-size: 13px;
+  color: $s-muted;
+  text-decoration: none;
+  padding: 4px 2px;
+  &:hover, &:focus-visible { color: $s-gold; }
+}
+
+// The ticket itself
+.stub {
+  --paper: #{$s-gold};
+  display: flex;
+  color: $s-paper-ink;
+  text-decoration: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35));
+  transition: transform .15s;
+  &:hover, &:focus-visible { color: $s-paper-ink; transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid $s-gold; outline-offset: 4px; }
+}
+.stub-paper-1 { --paper: #efe3c2; }
+.stub-paper-2 { --paper: #e8a87c; }
+
+// Half-circle notches where the two parts meet, cut in the page colour
+@mixin stub-notches($side) {
+  background:
+    radial-gradient(circle at $side 0, $s-ink 9px, transparent 9.5px),
+    radial-gradient(circle at $side 100%, $s-ink 9px, transparent 9.5px),
+    var(--paper);
+}
+.stub-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 10px 0 0 10px;
+  border-right: 2px dashed rgba(29, 26, 18, .35);
+  @include stub-notches(100%);
+}
+.stub-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: $s-mono;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  opacity: .75;
+}
+.stub-title {
+  font-family: 'Patua One', Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.stub-meta {
+  display: flex;
+  flex-direction: column;
+  font-family: $s-mono;
+  font-size: 13px;
+  span { opacity: .8; }
+}
+.stub-tear {
+  flex: none;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 6px;
+  border-radius: 0 10px 10px 0;
+  text-align: center;
+  @include stub-notches(0);
+}
+.stub-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  small { font-family: $s-mono; font-size: 10px; letter-spacing: .12em; opacity: .7; }
+  b {
+    font-family: 'Patua One', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1;
+    max-width: 80px;
+    overflow-wrap: anywhere;
+  }
+}
+.stub-time { font-family: $s-mono; font-size: 14px; font-weight: 700; }
+.stub-score {
+  font-family: 'Patua One', Georgia, serif;
+  font-size: 15px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: $s-paper-ink;
+  color: var(--paper);
+}
+
+// Stub form (after saving a cinema rating, or editing later)
+.stub-form-page .list-head { margin-top: 8px; }
+.stub-preview { margin: 4px 0 20px; }
+.stub-form { display: flex; flex-direction: column; gap: 14px; }
+.stub-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  label { font-weight: 600; font-size: 14px; margin: 0; }
+  .rate-optional { font-weight: 400; }
+  input {
+    min-height: 44px;
+    width: 100%;
+    background: $s-panel;
+    color: #fff;
+    border: 1px solid $s-line;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 16px; // stops iOS zooming in
+    color-scheme: dark;
+    &:focus { outline: none; border-color: $s-gold; }
+    &::placeholder { color: #8a8a8a; }
+  }
+}
+.stub-field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}

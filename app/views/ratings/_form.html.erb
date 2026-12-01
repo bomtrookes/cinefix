@@ -30,6 +30,16 @@
       </div>
     </fieldset>
 
+    <label class="rate-cinema">
+      <%= f.check_box :seen_at_cinema, class: "rate-cinema-input" %>
+      <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+      <span class="rate-cinema-text">
+        <strong>Seen at the cinema</strong>
+        <small>Adds a ticket stub to your profile</small>
+      </span>
+      <span class="rate-cinema-switch" aria-hidden="true"></span>
+    </label>
+
     <div class="rate-total" aria-live="polite">
       <div class="rate-total-big"><span data-form-target="avg">5</span><small> / 10</small></div>
       <div class="rate-total-sub">

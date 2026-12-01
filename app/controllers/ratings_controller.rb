@@ -14,6 +14,8 @@ class RatingsController < ApplicationController
     @movie = Tmdb::Movie.detail(params[:rating][:api_id])
     @rating = current_user.ratings.new(rating_params)
     if @rating.save
+      return redirect_to edit_ticket_stub_path(@rating, new: 1) if @rating.seen_at_cinema?
+
       redirect_to movie_path(@rating.api_id)
     else
       render :new, status: :unprocessable_entity
@@ -37,6 +39,11 @@ class RatingsController < ApplicationController
     @movie  = Tmdb::Movie.detail(@rating.api_id)
 
     if @rating.update(rating_params)
+      # Just switched on "Seen at the cinema": offer the ticket stub next
+      if @rating.saved_change_to_seen_at_cinema? && @rating.seen_at_cinema?
+        return redirect_to edit_ticket_stub_path(@rating, new: 1)
+      end
+
       redirect_to movie_path(@rating.api_id)
     else
       render :edit, status: :unprocessable_entity
@@ -58,7 +65,7 @@ class RatingsController < ApplicationController
         :cinematography, :soundtrack,
         :style, :pacing, :originality,
         :characters, :enjoyment, :api_id,
-        :review, :spoilers, :film_type)
+        :review, :spoilers, :film_type, :seen_at_cinema)
       .tap do |permitted|
         # An N/A category arrives as an empty string; store it as nil
         RatingCategories::FIELDS.each do |field|

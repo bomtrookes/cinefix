@@ -112,7 +112,7 @@ $p-serif: 'Patua One', Georgia, serif;
 .profile-stats {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   @media (min-width: 992px) { grid-column: auto; display: flex; gap: 10px; }
 }
