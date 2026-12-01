@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 // Profile page: genre chips filter both the highlights strip and the
-// ratings list; the tabs pick Top 5 / Recent / Lowest 5; the sort buttons
+// ratings list; the tabs pick Top 5 / Recent; the sort buttons
 // reorder the list. Everything is already on the page, so no requests.
 export default class extends Controller {
   static targets = ["genre", "tab", "sort", "card", "strip", "stripTitle", "stripEmpty", "row", "list", "count"]
@@ -54,7 +54,6 @@ export default class extends Controller {
     const pool = this.cardTargets.filter((card) => this.inGenre(card))
     let picked
     if (this.tab === "recent") picked = pool.sort(this.byDate)
-    else if (this.tab === "low") picked = pool.sort((a, b) => this.byScore(b, a))
     else picked = pool.sort((a, b) => this.byScore(a, b))
     picked = picked.slice(0, 5)
 
@@ -69,8 +68,7 @@ export default class extends Controller {
     const genre = this.genre === "All" ? "" : `${this.genre.toLowerCase()} `
     const titles = {
       top: `${this.ownerValue} top 5 ${genre}films`,
-      recent: `Recently rated ${genre}films`,
-      low: `${this.ownerValue} lowest-rated ${genre}films`
+      recent: `Recently rated ${genre}films`
     }
     this.stripTitleTarget.textContent = titles[this.tab]
   }

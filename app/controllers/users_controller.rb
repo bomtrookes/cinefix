@@ -19,7 +19,7 @@ class UsersController < ApplicationController
     @films = FilmDetail.for(@ratings.map(&:api_id))
     @rank = Rank.progress(@ratings.size)
     @genres = @ratings.flat_map { |r| @films[r.api_id]&.genre_names || [] }
-                      .tally.sort_by { |name, count| [-count, name] }.map(&:first)
+                      .uniq.sort_by(&:downcase)
     @following = current_user.followings.exists?(@user.id)
   end
 
