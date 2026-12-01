@@ -111,7 +111,8 @@ $s-mono: "Courier New", Courier, monospace;
   display: flex;
   flex-direction: column;
   align-items: center;
-  small { font-family: $s-mono; font-size: 10px; letter-spacing: .12em; opacity: .7; }
+  color: #000; // black so it reads on the lighter papers too
+  small { color: inherit; font-family: $s-mono; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
   b {
     font-family: 'Patua One', Georgia, serif;
     font-weight: 400;
