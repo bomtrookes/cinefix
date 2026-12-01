@@ -75,6 +75,7 @@
         </li>
       <% end %>
     </ul>
+    <%= render "shared/letterboxd", rating: @rating %>
 
     <% if user_signed_in? && @user == current_user %>
       <%= link_to "Edit your rating", edit_rating_path(@rating.api_id), class: "rating-edit" %>

@@ -24,6 +24,15 @@
         <% end %>
       <% end %>
     </nav>
+    <div class="settings-menu">
+      <% on = current_user.letterboxd_companion? %>
+      <%= link_to letterboxd_settings_path(on: !on), class: "settings-row settings-toggle-row",
+                  data: { turbo_method: :patch }, role: "switch", aria: { checked: on } do %>
+        <span class="settings-row-icon"><i class="bi bi-star-half" aria-hidden="true"></i></span>
+        <span class="settings-row-text"><strong>Letterboxd Companion</strong><small>Show your score in Letterboxd stars</small></span>
+        <span class="settings-switch <%= 'is-on' if on %>" aria-hidden="true"></span>
+      <% end %>
+    </div>
     <div class="settings-delete" data-controller="reveal"
          data-reveal-more-value="Delete my account" data-reveal-less-value="Keep my account">
       <button type="button" class="settings-delete-link" aria-expanded="false"
