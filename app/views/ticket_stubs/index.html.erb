@@ -1,5 +1,6 @@
 <% own = @user == current_user %>
 <div class="list-page">
+  <%= render "shared/back", to: user_path(@user) %>
   <header class="list-head stub-head">
     <div>
       <h1><%= own ? "Tickets" : "#{@user.username}’s tickets" %></h1>

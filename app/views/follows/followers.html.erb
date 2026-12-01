@@ -1,4 +1,5 @@
 <div class="container my-3">
+  <%= render "shared/back", to: user_path(@user) %>
   <% mine = @user == current_user %>
   <h1><%= mine ? "Your followers" : "#{@user.username}'s followers" %></h1>
 

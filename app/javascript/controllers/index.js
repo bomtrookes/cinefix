@@ -4,6 +4,9 @@
 
 import { application } from "./application"
 
+import BackController from "./back_controller"
+application.register("back", BackController)
+
 import ClipboardController from "./clipboard_controller"
 application.register("clipboard", ClipboardController)
 

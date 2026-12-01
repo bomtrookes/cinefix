@@ -1,4 +1,5 @@
 <div class="list-page">
+  <%= render "shared/back", to: user_path(@user) %>
   <header class="list-head">
     <h1><%= @user == current_user ? "Watchlist" : "#{@user.username}’s watchlist" %></h1>
     <p><%= pluralize(@watchlists.size, "film") %> to watch</p>

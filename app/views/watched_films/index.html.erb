@@ -1,4 +1,5 @@
 <div class="list-page">
+  <%= render "shared/back", to: user_path(@user) %>
   <header class="list-head">
     <h1><%= @user == current_user ? "Watched" : "#{@user.username}’s watched" %></h1>
     <p><%= pluralize(@watched_films.size, "film") %><% if @scores.any? %> · <%= @scores.size %> rated<% end %></p>
