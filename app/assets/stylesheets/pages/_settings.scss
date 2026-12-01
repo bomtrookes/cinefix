@@ -169,6 +169,17 @@ $s-serif: 'Patua One', Georgia, serif;
 }
 .settings-hint { color: $s-muted; font-size: 12px; }
 .settings-error { color: #ff8a7a; font-size: 12px; }
+.settings-error.settings-suggest { color: $s-gold; font-size: 13px; }
+.settings-suggest-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $s-gold;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .settings-link {
   background: none;
   border: 0;
@@ -265,6 +276,7 @@ $s-serif: 'Patua One', Georgia, serif;
 .auth-lead { color: $s-muted; line-height: 1.5; margin: 0; }
 .auth-note { color: $s-muted; font-size: 13px; line-height: 1.5; margin: 0; }
 .auth-demo, .auth-alert {
+  margin: 0;
   background: #1f1c14;
   border: 1px solid #4a3d1c;
   border-radius: 10px;

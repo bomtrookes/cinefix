@@ -7,6 +7,9 @@ import { application } from "./application"
 import ClipboardController from "./clipboard_controller"
 application.register("clipboard", ClipboardController)
 
+import EmailSuggestController from "./email_suggest_controller"
+application.register("email-suggest", EmailSuggestController)
+
 import FormController from "./form_controller"
 application.register("form", FormController)
 

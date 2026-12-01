@@ -1,14 +1,23 @@
 <div class="auth-page">
   <div class="auth-card">
     <h1 class="settings-title">Account created</h1>
-    <p class="auth-lead"><strong><%= @user.username %></strong> (<%= @user.email %>) can now log in with this temporary password:</p>
+
+    <% case @email_sent %>
+    <% when :sent %>
+      <p class="auth-lead">We've emailed <strong><%= @user.username %></strong> their login details at <strong><%= @user.email %></strong>.</p>
+      <p class="auth-note">If it doesn't turn up (ask them to check spam), you can still copy the password and send it yourself:</p>
+    <% when :failed %>
+      <p class="auth-alert">The email to <%= @user.email %> couldn't be sent. The account is ready, so copy the password below and send it to <%= @user.username %> yourself.</p>
+    <% else %>
+      <p class="auth-lead"><strong><%= @user.username %></strong> (<%= @user.email %>) can now log in with this temporary password:</p>
+    <% end %>
 
     <div class="auth-temp" data-controller="clipboard">
       <code data-clipboard-target="source"><%= @temp_password %></code>
       <button type="button" class="settings-btn settings-btn-ghost" data-action="clipboard#copy" data-clipboard-target="button">Copy</button>
     </div>
 
-    <p class="auth-note">Send it to them privately. It won't be shown again. They'll choose their own password when they first log in.</p>
+    <p class="auth-note">It won't be shown again. They'll choose their own password when they first log in.</p>
     <%= link_to "Add another friend", new_admin_user_path, class: "settings-btn settings-btn-ghost" %>
   </div>
 </div>

@@ -65,26 +65,34 @@ Rails.application.configure do
 
   config.action_mailer.raise_delivery_errors = true
 
-  # Email (password reset). Set these in the server's env file:
+  # Email (password reset, new-friend logins, feedback). Set these in the
+  # server's env file (~/stacks/reelscore/.env):
+  #   SMTP_USERNAME  app.reelscore@gmail.com
+  #   SMTP_PASSWORD  the Gmail app password (16 letters, no spaces)
+  # Optional, with defaults:
+  #   SMTP_ADDRESS   smtp.gmail.com
+  #   SMTP_PORT      587 (STARTTLS)
+  #   MAIL_FROM      ReelScore <app.reelscore@gmail.com>
   #   APP_HOST       reelscore.tombrookes.dev (used to build links in emails)
-  #   SMTP_ADDRESS   e.g. smtp.gmail.com, smtp.resend.com, smtp-relay.brevo.com
-  #   SMTP_PORT      587 (default)
-  #   SMTP_USERNAME / SMTP_PASSWORD
-  #   MAIL_FROM      e.g. "ReelScore <no-reply@tombrookes.dev>"
-  # Until SMTP_ADDRESS is set, "Forgot password?" links stay hidden.
+  # Until SMTP_USERNAME and SMTP_PASSWORD are set, no mail is sent and
+  # "Forgot password?" links stay hidden.
   config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "reelscore.tombrookes.dev"), protocol: "https" }
-  config.x.mail_enabled = ENV["SMTP_ADDRESS"].present?
+  config.x.mail_enabled = ENV["SMTP_USERNAME"].present? && ENV["SMTP_PASSWORD"].present?
   if config.x.mail_enabled
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {
-      address:              ENV["SMTP_ADDRESS"],
+      address:              ENV.fetch("SMTP_ADDRESS", "smtp.gmail.com"),
       port:                 ENV.fetch("SMTP_PORT", 587).to_i,
       domain:               ENV.fetch("APP_HOST", "reelscore.tombrookes.dev"),
       user_name:            ENV["SMTP_USERNAME"],
-      password:             ENV["SMTP_PASSWORD"],
+      password:             ENV["SMTP_PASSWORD"].delete(" "),
       authentication:       :plain,
-      enable_starttls_auto: true
+      enable_starttls_auto: true,
+      open_timeout:         10,
+      read_timeout:         10
     }
+  else
+    config.action_mailer.delivery_method = :test
   end
 
   # Mount Action Cable outside main process or domain.

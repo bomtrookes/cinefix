@@ -15,6 +15,7 @@ class Admin::UsersController < ApplicationController
     ))
 
     if @user.save
+      @email_sent = send_login_details
       render :created
     else
       render :new, status: :unprocessable_entity
@@ -22,6 +23,19 @@ class Admin::UsersController < ApplicationController
   end
 
   private
+
+  # Emails the friend their temporary password. Returns :sent, :failed, or
+  # :off (mail isn't set up on this server yet). The password is still shown
+  # on screen either way, so a failed email never loses it.
+  def send_login_details
+    return :off unless Rails.configuration.x.mail_enabled
+
+    UserMailer.welcome(@user, @temp_password, current_user).deliver_now
+    :sent
+  rescue StandardError => e
+    Rails.logger.error("Welcome email to user #{@user.id} failed: #{e.class}: #{e.message}")
+    :failed
+  end
 
   def user_params
     params.require(:user).permit(:email, :username)
