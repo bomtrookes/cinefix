@@ -36,6 +36,8 @@ Rails.application.routes.draw do
   end
 
   resources :movies, only: [:index, :show]
+  get 'movies/:id/compare/:username', to: 'comparisons#show', as: :movie_comparison,
+      constraints: { username: %r{[^/]+} }, format: false
   resources :people, only: [:show]
   resources :ratings, except: [:destroy]
   resources :ticket_stubs, only: [:edit, :update]

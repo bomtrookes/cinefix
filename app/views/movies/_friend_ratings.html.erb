@@ -1,0 +1,28 @@
+<%# People you follow who rated this film, each linking to a side-by-side comparison %>
+<% if @friend_ratings.present? %>
+  <section class="friend-ratings">
+    <h3>Friends who rated this <span><%= @friend_ratings.size %></span></h3>
+    <% @friend_ratings.each do |rating| %>
+      <% friend = rating.user %>
+      <% target = @rating ? movie_comparison_path(@movie.id, friend.username) : user_rating_path(friend, rating) %>
+      <%= link_to target, class: "friend-row" do %>
+        <% if friend.avatar.attached? %>
+          <%= image_tag friend.avatar, alt: "", class: "friend-face" %>
+        <% else %>
+          <img src="<%= @default %>" alt="" class="friend-face">
+        <% end %>
+        <span class="friend-name">
+          <%= friend.username %>
+          <% if rating.seen_at_cinema? %>
+            <small class="cinema-pill"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Cinema</small>
+          <% end %>
+        </span>
+        <span class="friend-score"><%= rating.total_score %></span>
+        <span class="friend-go"><%= @rating ? "Compare ›" : "View ›" %></span>
+      <% end %>
+    <% end %>
+    <% unless @rating %>
+      <p class="friend-hint">Rate it yourself to compare scores side by side.</p>
+    <% end %>
+  </section>
+<% end %>

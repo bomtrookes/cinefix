@@ -27,21 +27,25 @@ export default class extends Controller {
     // Same maths as Rating#total_score: average of scored categories, one decimal place
     this.avgTarget.textContent = scored ? Math.round((sum / scored) * 10) / 10 : 0
 
+    // Not every row has an N/A button (Impact always applies), so match each button to its own row
     const naCount = this.sliderTargets.length - scored
-    this.naTargets.forEach((button, i) => {
-      const isNa = this.sliderTargets[i].disabled
+    this.naTargets.forEach((button) => {
+      const isNa = this.sliderFor(button).disabled
       button.disabled = !isNa && naCount >= this.maxNaValue
     })
   }
 
   toggleNa(event) {
     const button = event.currentTarget
-    const i = this.naTargets.indexOf(button)
-    const slider = this.sliderTargets[i]
+    const slider = this.sliderFor(button)
     slider.disabled = !slider.disabled
     button.setAttribute("aria-pressed", slider.disabled)
-    this.rowTargets[i].classList.toggle("is-na", slider.disabled)
+    button.closest("[data-form-target~='row']").classList.toggle("is-na", slider.disabled)
     this.update()
+  }
+
+  sliderFor(button) {
+    return button.closest("[data-form-target~='row']").querySelector("input[type=range]")
   }
 
   switchType(event) {
