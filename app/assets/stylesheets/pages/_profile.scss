@@ -369,7 +369,16 @@ $p-serif: 'Patua One', Georgia, serif;
 }
 
 // Settings: a small gear in the top right of your own profile
-.profile-head.has-gear { position: relative; padding-right: 40px; }
+.profile-head.has-gear { position: relative; }
+.profile-head.has-gear .profile-id { padding-right: 40px; }
+.profile-head.has-gear {
+  // Desktop: the gear sits in its own column after the stats so it never overlaps them
+  @media (min-width: 992px) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    .profile-id { padding-right: 0; }
+    .profile-gear { position: static; order: 99; align-self: center; }
+  }
+}
 .profile-gear {
   position: absolute;
   top: 0;
