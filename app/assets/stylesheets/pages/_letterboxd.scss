@@ -1,0 +1,53 @@
+// Letterboxd companion line under your score (film page and your rating page)
+.letterboxd-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 12px 8px 0;
+  padding: 10px 14px;
+  border: 1px solid #2e2e2e;
+  border-radius: 12px;
+  background: #1f1f1f;
+  color: #d8d8d8;
+  font-size: 14px;
+  text-decoration: none;
+  &:hover, &:focus-visible { border-color: #f2b632; color: #d8d8d8; }
+}
+.letterboxd-stars { color: #00e054; letter-spacing: 1px; font-weight: 600; }
+.letterboxd-go { color: #f2b632; font-weight: 500; white-space: nowrap; }
+.rating-card .letterboxd-line { margin: 14px 0 0; }
+
+// Switch row on the Settings menu
+.settings-toggle-form { margin: 0; }
+.settings-toggle-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.settings-switch {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #3a3a3a;
+  transition: background .15s;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #d8d8d8;
+    transition: left .15s;
+  }
+  &.is-on { background: #f2b632; }
+  &.is-on::after { left: 21px; background: #141414; }
+}

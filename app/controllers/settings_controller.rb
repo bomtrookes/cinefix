@@ -58,6 +58,12 @@ class SettingsController < ApplicationController
     redirect_to password_settings_path, notice: "We've emailed a reset link to #{@user.email}."
   end
 
+  # Letterboxd companion switch on the Settings menu
+  def update_letterboxd
+    current_user.update_column(:letterboxd_companion, params[:on] == "true")
+    redirect_back fallback_location: settings_path
+  end
+
   def welcome
     return redirect_to(root_path) unless @user.must_change_password?
 

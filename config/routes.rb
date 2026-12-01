@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   get   "settings/password",       to: "settings#password",        as: :password_settings
   patch "settings/password",       to: "settings#update_password"
   post  "settings/password/reset", to: "settings#send_reset_link", as: :reset_link_settings
+  patch "settings/letterboxd",      to: "settings#update_letterboxd", as: :letterboxd_settings
   get   "welcome",                 to: "settings#welcome",         as: :welcome
   patch "welcome",                 to: "settings#update_welcome"
 

@@ -1,0 +1,7 @@
+<%# Letterboxd companion line, for your own rating, when switched on in Settings %>
+<% if current_user&.letterboxd_companion? && rating && rating.user_id == current_user.id %>
+  <%= link_to letterboxd_film_url(rating.api_id), class: "letterboxd-line", target: "_blank", rel: "noopener" do %>
+    <span>On Letterboxd that's <b class="letterboxd-stars" aria-label="<%= rating.total_score.to_f.round.clamp(1, 10) / 2.0 %> stars"><%= letterboxd_stars(rating.total_score) %></b></span>
+    <span class="letterboxd-go">Log it on Letterboxd ›</span>
+  <% end %>
+<% end %>
