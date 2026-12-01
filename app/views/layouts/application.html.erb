@@ -15,10 +15,11 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
   </head>
 
-  <body>
+  <body class="<%= 'has-tab-bar' if show_tab_bar? %>">
     <%= render "shared/navbar" %>
     <%= yield %>
     <%= render "shared/flashes" %>
     <%= render "shared/footer" %>
+    <%= render "shared/tab_bar" if show_tab_bar? %>
   </body>
 </html>

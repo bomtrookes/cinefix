@@ -1,0 +1,15 @@
+<%# Phone-only bottom bar to jump between the main sections %>
+<% icons = {
+     feed: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'
+   } %>
+<nav class="tab-bar" aria-label="Main">
+  <% [[:feed, "Feed", feed_path], [:search, "Search", movies_path], [:profile, "Profile", user_path(current_user)]].each do |key, label, path| %>
+    <% on = current_tab == key %>
+    <%= link_to path, class: ["tab-bar-link", ("is-current" if on)], aria: { current: (on ? "page" : nil) } do %>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= icons[key].html_safe %></svg>
+      <span><%= label %></span>
+    <% end %>
+  <% end %>
+</nav>

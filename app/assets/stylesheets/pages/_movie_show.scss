@@ -27,3 +27,16 @@
     padding: 0.8rem 0.4rem;
   }
 }
+
+// "Watch trailer" link above the audience score, lined up with it
+.film-trailer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-bottom: 0;
+  font-size: .875em;
+  color: #f2b632;
+  text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: underline; }
+}

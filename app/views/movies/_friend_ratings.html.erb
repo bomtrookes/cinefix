@@ -11,12 +11,7 @@
         <% else %>
           <img src="<%= @default %>" alt="" class="friend-face">
         <% end %>
-        <span class="friend-name">
-          <%= friend.username %>
-          <% if rating.seen_at_cinema? %>
-            <small class="cinema-pill"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Cinema</small>
-          <% end %>
-        </span>
+        <span class="friend-name"><%= friend.username %></span>
         <span class="friend-score"><%= rating.total_score %></span>
         <span class="friend-go"><%= @rating ? "Compare ›" : "View ›" %></span>
       <% end %>

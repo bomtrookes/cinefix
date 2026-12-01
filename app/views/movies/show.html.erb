@@ -25,8 +25,11 @@
     </div>
 
     <div class="py-3">
+      <% if @trailer_url %>
+        <%= link_to @trailer_url, class: "film-trailer", target: "_blank", rel: "noopener" do %>Watch Trailer<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg><% end %>
+      <% end %>
       <% if @movie.vote_average.present? %>
-        <small>Audience: <%= @movie.vote_average.round(1) %></small>
+        <small>Audience Score: <%= @movie.vote_average.round(1) %></small>
       <% end %>
     </div>
   </div>

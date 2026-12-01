@@ -45,9 +45,25 @@ class MoviesController < ApplicationController
 
   @tmdb_similar = Tmdb::Movie.similar(params[:id])["results"]
   @tmdb_recommend = Tmdb::Movie.recommendations(params[:id])["results"]
+  @trailer_url = trailer_url(params[:id])
  end
 
   private
+
+  # Best YouTube trailer for the film (official trailer first, then any
+  # trailer, then a teaser). Nil when TMDB has none or the lookup fails.
+  def trailer_url(id)
+    videos = Array(Tmdb::Resource.new("/movie/#{id}/videos").get["results"])
+             .select { |v| v["site"] == "YouTube" && v["key"].present? }
+    best = videos.min_by do |v|
+      [v["type"] == "Trailer" ? 0 : (v["type"] == "Teaser" ? 1 : 2), v["official"] ? 0 : 1]
+    end
+    return unless best && %w[Trailer Teaser].include?(best["type"])
+
+    "https://www.youtube.com/watch?v=#{best['key']}"
+  rescue StandardError
+    nil
+  end
 
   # Most active raters the current user doesn't already follow
   def suggested_users
