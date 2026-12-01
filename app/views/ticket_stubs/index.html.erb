@@ -1,14 +1,14 @@
 <% own = @user == current_user %>
 <div class="list-page">
   <header class="list-head">
-    <h1><%= own ? "Ticket stubs" : "#{@user.username}’s ticket stubs" %></h1>
+    <h1><%= own ? "Tickets" : "#{@user.username}’s tickets" %></h1>
     <p><%= pluralize(@total, "film") %> seen at the cinema</p>
   </header>
 
   <% if @total.zero? %>
     <div class="list-empty">
       <i class="bi bi-ticket-perforated"></i>
-      <p><%= own ? "When you rate a film you saw at the cinema, its ticket stub lands here." : "#{@user.username} hasn’t logged a cinema trip yet." %></p>
+      <p><%= own ? "When you rate a film you saw at the cinema, its ticket lands here." : "#{@user.username} hasn’t logged a cinema trip yet." %></p>
       <% if own %>
         <%= link_to "Find a film", movies_path, class: "list-empty-btn" %>
       <% end %>
@@ -31,8 +31,8 @@
             <%= render "ticket_stubs/stub", rating: rating, film: film, number: @numbers[rating.id] %>
           <% end %>
           <% if own %>
-            <%= link_to edit_ticket_stub_path(rating), class: "stub-edit", "aria-label": "Edit ticket stub" do %>
-              <i class="bi bi-pencil" aria-hidden="true"></i> Edit stub
+            <%= link_to edit_ticket_stub_path(rating), class: "stub-edit", "aria-label": "Edit ticket" do %>
+              <i class="bi bi-pencil" aria-hidden="true"></i> Edit ticket
             <% end %>
           <% end %>
         </div>
