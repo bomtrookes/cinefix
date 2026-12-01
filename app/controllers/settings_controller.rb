@@ -18,7 +18,7 @@ class SettingsController < ApplicationController
     return render(:profile, status: :unprocessable_entity) unless attrs
 
     if @user.update(attrs)
-      redirect_to profile_settings_path, notice: "Profile updated."
+      redirect_to profile_settings_path
     else
       render :profile, status: :unprocessable_entity
     end
