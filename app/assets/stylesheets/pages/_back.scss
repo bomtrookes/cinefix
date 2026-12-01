@@ -1,0 +1,30 @@
+// Discreet "‹ Back" link, top left of pages reached from the profile, search, etc.
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 6px -4px;
+  padding: 6px 8px 6px 4px;
+  color: #a7a7a7;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+  svg { flex: none; }
+  &:hover, &:focus-visible { color: #f2b632; }
+}
+
+// On a film's backdrop: a small dark pill so it reads over any image
+.back-link.is-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  margin: 0;
+  padding: 7px 12px 7px 8px;
+  color: #e9ecef;
+  background: rgba(20, 24, 28, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}

@@ -1,4 +1,5 @@
 <div class="compare-page">
+  <%= render "shared/back", to: movie_path(@movie.id) %>
   <%= link_to movie_path(@movie.id), class: "compare-film" do %>
     <% if @movie.poster_path.present? %>
       <%= image_tag "https://www.themoviedb.org/t/p/w185#{@movie.poster_path}", alt: "", class: "compare-poster" %>

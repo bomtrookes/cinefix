@@ -1,4 +1,5 @@
 <div class="rate-page stub-form-page">
+  <%= render "shared/back", to: user_ticket_stubs_path(current_user) %>
   <div class="list-head">
     <h1><%= @fresh ? "Add your ticket" : "Edit ticket" %></h1>
     <p><%= @fresh ? "Rating saved. Add where you saw it, or skip and fill it in later." : "Everything except the date is optional." %></p>

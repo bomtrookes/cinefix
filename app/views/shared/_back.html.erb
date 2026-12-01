@@ -1,0 +1,6 @@
+<%# Discreet back link, top left. `to` is where it goes when there is no
+    ReelScore page to go back to. %>
+<%= link_to to, class: ["back-link", local_assigns[:overlay] && "is-overlay"].compact.join(" "),
+      data: { controller: "back", action: "back#go" } do %>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span>
+<% end %>

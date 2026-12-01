@@ -1,6 +1,7 @@
 <%# Cast & crew member: photo, bio, your stats, then their films as posters %>
 <% group_label = ->(dept) { Filmography::LABELS.fetch(dept.to_s, dept.to_s) } %>
 <div class="list-page person-page" data-controller="person">
+  <%= render "shared/back", to: movies_path %>
   <header class="person-head">
     <% if @person.profile_path.present? %>
       <%= image_tag "https://www.themoviedb.org/t/p/w185#{@person.profile_path}", alt: "", class: "person-photo" %>
@@ -63,9 +64,9 @@
         <h2 class="person-films-h"><%= @default_group.label %> <span><%= @default_group.credits.size %></span></h2>
       <% end %>
       <div class="person-sort" role="group" aria-label="Sort films">
-        <button type="button" data-person-target="sort" data-sort="newest" data-action="person#sort" aria-pressed="true">Newest</button>
+        <button type="button" data-person-target="sort" data-sort="popular" data-action="person#sort" aria-pressed="true">Popular</button>
         <span aria-hidden="true">·</span>
-        <button type="button" data-person-target="sort" data-sort="popular" data-action="person#sort" aria-pressed="false">Popular</button>
+        <button type="button" data-person-target="sort" data-sort="newest" data-action="person#sort" aria-pressed="false">Newest</button>
       </div>
     </div>
 
@@ -74,7 +75,7 @@
         <% group.credits.each do |credit| %>
           <% score = @my_scores[credit.id] %>
           <%= link_to movie_path(credit.id), class: "watched-card", title: [credit.title, credit.roles_text].compact.join(" · "),
-                data: { newest: credit.sort_date, popular: credit.popularity } do %>
+                data: { newest: credit.sort_date, popular: credit.popularity.to_f } do %>
             <span class="watched-poster">
               <% if credit.poster_path.present? %>
                 <%= image_tag "https://www.themoviedb.org/t/p/w342#{credit.poster_path}", alt: "", loading: "lazy" %>

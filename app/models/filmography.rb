@@ -29,7 +29,7 @@ class Filmography
       date.nil? || date > Date.current
     end
 
-    # Used to sort newest first; films with no date go last
+    # Used by the "Newest" sort; films with no date go last
     def sort_date
       date ? date.strftime("%Y%m%d").to_i : 0
     end
@@ -56,7 +56,7 @@ class Filmography
     end
 
     @groups = buckets.map do |department, films|
-      credits = films.values.sort_by { |credit| -credit.sort_date }
+      credits = films.values.sort_by { |credit| [-credit.popularity.to_f, -credit.sort_date] }
       Group.new(department.parameterize, LABELS.fetch(department, department), credits)
     end
     @groups.sort_by! { |group| -group.credits.size }

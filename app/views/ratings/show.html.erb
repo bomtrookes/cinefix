@@ -1,4 +1,5 @@
 <div class="container">
+  <div class="pt-3"><%= render "shared/back", to: user_path(@user) %></div>
   <div class="user-info my-4">
     <% if @user.avatar.attached? %>
       <%= image_tag @user.avatar, id: "user-avatar" %>
