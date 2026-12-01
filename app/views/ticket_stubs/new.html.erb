@@ -1,0 +1,54 @@
+<div class="rate-page stub-form-page">
+  <div class="list-head">
+    <h1>Add a ticket</h1>
+    <p>A trip to the cinema</p>
+  </div>
+
+  <% if @ticket %>
+    <div class="stub-picked">
+      <% if @film&.poster_url %><img src="<%= @film.poster_url %>" alt="" class="stub-picked-poster"><% else %><span class="stub-picked-poster"></span><% end %>
+      <span class="stub-picked-title"><strong><%= @film&.title || "Film" %></strong><small><%= @film&.year %></small></span>
+      <%= link_to "Change", new_ticket_stub_path, class: "stub-picked-change" %>
+    </div>
+
+    <% if @my_rating %>
+      <p class="stub-yours">You rated this <b><%= @my_rating.total_score %></b>. It’ll go on the ticket.</p>
+    <% end %>
+
+    <%= form_with model: @ticket, url: ticket_stubs_path, class: "rate-form stub-form" do |f| %>
+      <%= f.hidden_field :api_id %>
+      <%= render "ticket_stubs/fields", f: f, ticket: @ticket %>
+      <div class="rate-actions">
+        <%= f.submit "Save ticket", class: "rate-save" %>
+        <%= link_to "Cancel", user_ticket_stubs_path(current_user), class: "rate-cancel" %>
+      </div>
+    <% end %>
+  <% else %>
+    <%= form_with url: new_ticket_stub_path, method: :get, class: "stub-search" do %>
+      <label for="ticket-film-q">Which film did you see?</label>
+      <input type="search" name="q" id="ticket-film-q" value="<%= @query %>" placeholder="Search for a film" autocomplete="off" autofocus>
+      <button type="submit" class="rate-save">Search</button>
+    <% end %>
+
+    <% if @results %>
+      <% if @results.empty? %>
+        <p class="stub-none">No films found for “<%= @query %>”.</p>
+      <% else %>
+        <ul class="stub-results">
+          <% @results.each do |movie| %>
+            <li>
+              <%= link_to new_ticket_stub_path(api_id: movie.id) do %>
+                <% if movie.poster_path.present? %>
+                  <img src="https://www.themoviedb.org/t/p/w92<%= movie.poster_path %>" alt="" class="stub-picked-poster" loading="lazy">
+                <% else %>
+                  <span class="stub-picked-poster"></span>
+                <% end %>
+                <span class="stub-picked-title"><strong><%= movie.title %></strong><small><%= movie.release_date.to_s.first(4) %></small></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

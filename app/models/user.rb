@@ -7,6 +7,7 @@ class User < ApplicationRecord
   has_many :ratings
   has_many :watchlists
   has_many :watched_films
+  has_many :tickets, dependent: :destroy
   has_many :movies, through: :ratings
   has_one_attached :avatar
 
@@ -72,10 +73,25 @@ class User < ApplicationRecord
     Rank.for(ratings.size)
   end
 
+  # Ratings and cinema trips from people you follow, newest first. Tickets made
+  # by ticking "Seen at the cinema" on a rating aren't posted twice.
   def feed_activities
     ratings = Rating.where(user_id: followings.select(:id)).order(created_at: :desc)
-                    .includes(user: { avatar_attachment: :blob })
-    ratings.map { |rating| { user: rating.user, rating: rating } }
+                    .includes(user: { avatar_attachment: :blob }).to_a
+    tickets = Ticket.where(user_id: followings.select(:id), from_rating: false).order(created_at: :desc)
+                    .includes(user: { avatar_attachment: :blob }).to_a
+    scores = Rating.where(user_id: tickets.map(&:user_id).uniq, api_id: tickets.map(&:api_id).uniq)
+                   .index_by { |r| [r.user_id, r.api_id] }
+    numbering = Ticket.where(user_id: tickets.map(&:user_id).uniq).group_by(&:user_id)
+                      .transform_values { |list| Ticket.numbering(list) }
+
+    items = ratings.map { |rating| { user: rating.user, rating: rating, at: rating.created_at } }
+    items += tickets.map do |ticket|
+      ticket.rating = scores[[ticket.user_id, ticket.api_id]]
+      { user: ticket.user, ticket: ticket, rating: ticket.rating, at: ticket.created_at,
+        again: numbering.dig(ticket.user_id, ticket.id, 1) }
+    end
+    items.sort_by { |item| -item[:at].to_f }
   end
 
 

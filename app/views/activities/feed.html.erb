@@ -1,7 +1,7 @@
 <div class="list-page">
   <header class="list-head">
     <h1>Feed</h1>
-    <p>Latest ratings from people you follow</p>
+    <p>Latest from people you follow</p>
   </header>
 
   <% if @activities.empty? %>
@@ -11,11 +11,15 @@
       <%= link_to "Find people", movies_path, class: "list-empty-btn" %>
     </div>
   <% else %>
-    <% @activities.group_by { |activity| activity[:rating].created_at.to_date }.each do |day, activities| %>
+    <% @activities.group_by { |activity| activity[:at].to_date }.each do |day, activities| %>
       <h2 class="feed-day">
         <% if day == Date.current %>Today<% elsif day == Date.yesterday %>Yesterday<% else %><%= day.strftime("%-d %B %Y") %><% end %>
       </h2>
       <% activities.each do |activity| %>
+        <% if activity[:ticket] %>
+          <%= render "activities/ticket_item", activity: activity, film: @films[activity[:ticket].api_id] %>
+          <% next %>
+        <% end %>
         <% user = activity[:user] %>
         <% rating = activity[:rating] %>
         <% film = @films[rating.api_id] %>

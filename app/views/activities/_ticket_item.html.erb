@@ -1,0 +1,38 @@
+<%# A cinema trip added on its own (not from the rating form). Locals: activity, film %>
+<% user = activity[:user] %>
+<% ticket = activity[:ticket] %>
+<% rating = activity[:rating] %>
+<%= link_to (rating ? user_rating_path(user.id, rating.id) : movie_path(ticket.api_id)), class: "feed-item feed-trip" do %>
+  <% if user.avatar.attached? %>
+    <%= image_tag user.avatar, alt: "", class: "feed-face" %>
+  <% else %>
+    <span class="feed-face feed-initials"><%= user.username.first.upcase %></span>
+  <% end %>
+
+  <span class="feed-body">
+    <span class="feed-line"><strong><%= user.username %></strong> went to the cinema</span>
+    <span class="feed-film">
+      <%= film&.title || "a film" %>
+      <% if film&.year %><span class="feed-year"><%= film.year %></span><% end %>
+    </span>
+    <span class="feed-ticket">
+      <span class="feed-ticket-main">
+        <b><%= activity[:again] ? "SEEN AGAIN" : "ADMIT ONE" %></b>
+        <%= [ticket.seen_on.strftime("%a %-d %b"), ticket.cinema].compact.join(" · ") %>
+      </span>
+      <% if ticket.screen.present? %>
+        <span class="feed-ticket-tear"><small>SCREEN</small><b><%= ticket.screen %></b></span>
+      <% end %>
+    </span>
+    <span class="feed-time"><%= time_ago_in_words(ticket.created_at) %> ago</span>
+  </span>
+
+  <span class="feed-side">
+    <% if film&.poster_url %>
+      <img src="<%= film.poster_url %>" alt="" class="feed-poster" loading="lazy">
+    <% else %>
+      <span class="feed-poster"></span>
+    <% end %>
+    <% if rating %><span class="feed-score"><%= rating.total_score %></span><% end %>
+  </span>
+<% end %>

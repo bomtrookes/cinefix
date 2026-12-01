@@ -1,0 +1,21 @@
+<% if ticket.errors.any? %>
+  <div class="rate-errors"><%= ticket.errors.full_messages.to_sentence %></div>
+<% end %>
+<div class="stub-field">
+  <%= f.label :seen_on, "Date seen" %>
+  <%= f.date_field :seen_on, max: Date.current, required: true %>
+</div>
+<div class="stub-field">
+  <%= f.label :cinema do %>Cinema <span class="rate-optional">optional</span><% end %>
+  <%= f.text_field :cinema, maxlength: 100, placeholder: "e.g. Odeon Leicester Square", autocomplete: "off" %>
+</div>
+<div class="stub-field-pair">
+  <div class="stub-field">
+    <%= f.label :screen do %>Screen <span class="rate-optional">optional</span><% end %>
+    <%= f.text_field :screen, maxlength: 30, placeholder: "e.g. 4 or IMAX", autocomplete: "off" %>
+  </div>
+  <div class="stub-field">
+    <%= f.label :showtime do %>Showtime <span class="rate-optional">optional</span><% end %>
+    <%= f.time_field :showtime, value: ticket.showtime&.strftime("%H:%M") %>
+  </div>
+</div>

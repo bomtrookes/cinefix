@@ -40,7 +40,7 @@ Rails.application.routes.draw do
       constraints: { username: %r{[^/]+} }, format: false
   resources :people, only: [:show]
   resources :ratings, except: [:destroy]
-  resources :ticket_stubs, only: [:edit, :update]
+  resources :ticket_stubs, only: [:new, :create, :edit, :update, :destroy]
   resources :watchlists, only: [:index, :create, :destroy]
   resources :watched_films, only: [:index, :create, :destroy]
 
