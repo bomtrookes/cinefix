@@ -9,6 +9,7 @@ class Admin::UsersController < ApplicationController
   def create
     @temp_password = SecureRandom.alphanumeric(12)
     @user = User.new(user_params.merge(
+      username: User.username_from_email(user_params[:email]),
       password: @temp_password,
       password_confirmation: @temp_password,
       must_change_password: true
@@ -38,7 +39,7 @@ class Admin::UsersController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:email, :username)
+    params.require(:user).permit(:email)
   end
 
   def require_admin

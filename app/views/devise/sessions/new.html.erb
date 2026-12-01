@@ -8,8 +8,9 @@
 
     <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "settings-form" }) do |f| %>
       <div class="settings-field">
-        <%= f.label :email %>
-        <%= f.email_field :email, class: "settings-input", autofocus: true, autocomplete: "email" %>
+        <%= f.label :email, "Email or username" %>
+        <%= f.text_field :email, class: "settings-input", autofocus: true, autocomplete: "username",
+                         autocapitalize: "none", spellcheck: false %>
       </div>
       <div class="settings-field">
         <div class="settings-label-row">

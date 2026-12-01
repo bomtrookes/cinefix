@@ -1,9 +1,9 @@
 <%# First login for a friend added by an admin: one page, password required,
-    photo and username optional. %>
+    username suggested from their email, photo optional. %>
 <div class="auth-page">
   <div class="auth-card auth-card-wide">
     <h1 class="settings-title">Welcome to Reel<span class="auth-gold">Score</span></h1>
-    <p class="auth-lead">Choose your own password to finish setting up. You can add a photo now or later.</p>
+    <p class="auth-lead">Choose your password and username to finish setting up. You can add a photo now or later.</p>
 
     <%= form_with model: @user, url: welcome_path, method: :patch, class: "settings-form",
                   data: { controller: "avatar-preview" } do |f| %>
@@ -37,7 +37,7 @@
       <div class="settings-field">
         <%= f.label :username %>
         <%= f.text_field :username, class: "settings-input", autocomplete: "username", required: true %>
-        <%= settings_field_error(@user, :username) || tag.small("Change it if you like", class: "settings-hint") %>
+        <%= settings_field_error(@user, :username) || tag.small("This is the name friends see. We've suggested one from your email, so change it if you like.", class: "settings-hint") %>
       </div>
 
       <%= f.submit "Save and start rating", class: "settings-btn settings-btn-full" %>

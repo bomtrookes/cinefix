@@ -24,6 +24,32 @@ class User < ApplicationRecord
 
   include RatingsHelper
 
+  # Log in with either an email address or a username. Devise passes whatever
+  # was typed in the login box as :email.
+  def self.find_for_database_authentication(conditions)
+    login = (conditions[:email] || conditions["email"]).to_s.strip
+    return nil if login.blank?
+
+    find_by(email: login.downcase) ||
+      find_by(username: login) ||
+      where("LOWER(username) = ?", login.downcase).first
+  end
+
+  # A starting username for a friend added by email only, taken from the part
+  # before the @ (jo.smith@gmail.com -> jo.smith). They can change it on
+  # their first login.
+  def self.username_from_email(email)
+    base = email.to_s.split("@").first.to_s.downcase.gsub(/[^a-z0-9._-]/, "").first(20)
+    base = "friend" if base.blank?
+    candidate = base
+    n = 1
+    while exists?(username: candidate)
+      n += 1
+      candidate = "#{base}#{n}"
+    end
+    candidate
+  end
+
   # Safety net for any path that attaches a photo without AvatarUpload.
   def avatar_is_a_small_photo
     return unless attachment_changes["avatar"] && avatar.attached?
