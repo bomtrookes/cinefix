@@ -24,12 +24,12 @@
       <%
         links = [
           ["Feed", feed_path, "bi-house"],
-          ["Search", movies_path, "bi-search"],
           ["Profile", user_path(current_user), "bi-person"],
+          ["Search", movies_path, "bi-search"],
+          ["Tickets", user_ticket_stubs_path(current_user), "bi-ticket-perforated"],
           ["Watched", user_watched_films_path(current_user), "bi-eye"],
-          ["Watchlist", user_watchlists_path(current_user), "bi-bookmark"],
-          ["Tickets", user_ticket_stubs_path(current_user), "bi-ticket-perforated"]
-        ]
+          ["Watchlist", user_watchlists_path(current_user), "bi-bookmark"]
+        ].sort_by(&:first) # keep the menu A to Z
       %>
       <ul class="site-menu-links">
         <% links.each do |label, path, icon| %>

@@ -29,7 +29,7 @@ p {
   position: fixed;
   left: 16px;
   right: 16px;
-  top: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)); // bottom, clear of the menu button
   pointer-events: none;
   z-index: 2000;
   display: grid;
@@ -38,6 +38,8 @@ p {
   margin: 0 auto;
 }
 .toast-msg { padding: 10px 14px;
+  pointer-events: auto; // tap to dismiss
+  cursor: pointer;
   box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
   border-radius: 10px;
   font-size: 14px;

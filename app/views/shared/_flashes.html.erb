@@ -1,6 +1,8 @@
+<%# Only problems get a toast; "saved"-style notices stay quiet. %>
 <div class="toasts">
   <% flash.each do |type, message| %>
-    <div class="toast-msg toast-<%= type %>" role="status" data-controller="toast">
+    <% next unless %w[alert error].include?(type.to_s) %>
+    <div class="toast-msg toast-alert" role="alert" data-controller="toast">
       <%= message %>
     </div>
   <% end %>
