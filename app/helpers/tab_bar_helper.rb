@@ -2,7 +2,7 @@
 module TabBarHelper
   # Pages with their own bottom action bar (rating and ticket forms) skip it
   def show_tab_bar?
-    user_signed_in? && !(%w[ratings ticket_stubs].include?(controller_name) && %w[new create edit update].include?(action_name))
+    user_signed_in? && !current_user.must_change_password? && !(%w[ratings ticket_stubs].include?(controller_name) && %w[new create edit update].include?(action_name))
   end
 
   def current_tab

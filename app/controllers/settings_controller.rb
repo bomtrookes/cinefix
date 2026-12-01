@@ -125,7 +125,7 @@ class SettingsController < ApplicationController
   end
 
   def welcome_params
-    params.require(:user).permit(:username, :avatar, :current_password, :password, :password_confirmation)
+    params.require(:user).permit(:username, :avatar, :current_password, :password, :password_confirmation, :letterboxd_companion)
   end
 
   def block_demo_user
