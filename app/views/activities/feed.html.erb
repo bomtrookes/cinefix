@@ -39,7 +39,12 @@
                 <span class="feed-review">“<%= truncate(rating.review, length: 140) %>”</span>
               <% end %>
             <% end %>
-            <span class="feed-time"><%= time_ago_in_words(rating.created_at) %> ago</span>
+            <span class="feed-time">
+              <%= time_ago_in_words(rating.created_at) %> ago
+              <% if rating.seen_at_cinema? %>
+                <span class="cinema-badge"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Cinema</span>
+              <% end %>
+            </span>
           </span>
 
           <span class="feed-side">

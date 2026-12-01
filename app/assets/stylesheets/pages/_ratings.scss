@@ -55,6 +55,60 @@ $rate-muted: #a7a7a7;
   input:focus-visible + label { outline: 2px solid $rate-gold; outline-offset: 2px; }
 }
 
+// "Seen at the cinema" switch: a whole-row label around a visually hidden checkbox
+.rate-cinema {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin: 14px 0 4px;
+  padding: 10px 14px;
+  background: $rate-panel;
+  border: 1px solid $rate-line;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  > i { font-size: 1.3rem; color: $rate-muted; }
+  &:has(.rate-cinema-input:checked) {
+    background: #2a2414;
+    border-color: $rate-gold;
+    > i { color: $rate-gold; }
+  }
+  &:has(.rate-cinema-input:focus-visible) { outline: 2px solid $rate-gold; outline-offset: 2px; }
+}
+.rate-cinema-input { position: absolute; opacity: 0; pointer-events: none; }
+.rate-cinema-text {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  strong { font-size: 15px; }
+  small { font-size: 12px; color: $rate-muted; }
+}
+.rate-cinema-switch {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: $rate-line;
+  transition: background .15s;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $rate-muted;
+    transition: left .15s, background .15s;
+  }
+}
+.rate-cinema-input:checked ~ .rate-cinema-switch {
+  background: $rate-gold;
+  &::after { left: 21px; background: $rate-ink; }
+}
+
 .rate-total {
   position: sticky;
   top: 0;
@@ -272,6 +326,7 @@ $rate-muted: #a7a7a7;
   border-radius: 999px;
   border: 1px solid $rate-line;
   color: $rate-muted;
+  &.is-cinema { border-color: $rate-gold; color: $rate-gold; font-weight: 600; margin-right: 4px; }
 }
 .rating-card-score {
   text-align: right;

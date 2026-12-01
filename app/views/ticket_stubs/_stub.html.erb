@@ -1,0 +1,18 @@
+<%# One ticket stub card. Locals: rating, film, number %>
+<span class="stub-main">
+  <span class="stub-top"><span>ADMIT ONE</span><span>No. <%= format("%04d", number) %></span></span>
+  <span class="stub-title"><%= film&.title || "Unknown film" %></span>
+  <span class="stub-meta">
+    <strong><%= rating.stub_date.strftime("%a %-d %b %Y") %></strong>
+    <% if rating.cinema.present? %><span><%= rating.cinema %></span><% end %>
+  </span>
+</span>
+<span class="stub-tear">
+  <% if rating.screen.present? %>
+    <span class="stub-screen"><small>SCREEN</small><b><%= rating.screen %></b></span>
+  <% end %>
+  <% if rating.showtime.present? %>
+    <span class="stub-time"><%= rating.showtime.strftime("%H:%M") %></span>
+  <% end %>
+  <span class="stub-score"><%= rating.total_score %></span>
+</span>

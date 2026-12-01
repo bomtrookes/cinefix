@@ -11,8 +11,11 @@ class Rating < ApplicationRecord
   validates :film_type, inclusion: { in: RatingCategories::TYPES }
   validates :review, length: { maximum: 5000 }
   validate :not_too_many_na
+  validates :cinema, length: { maximum: 100 }
+  validates :screen, length: { maximum: 30 }
 
-  before_validation :tidy_review
+  before_validation :tidy_review, :tidy_stub
+  before_save :default_seen_on
   after_create :mark_as_watched
 
   def categories
@@ -25,6 +28,18 @@ class Rating < ApplicationRecord
 
   def na_count
     RatingCategories::FIELDS.count { |field| public_send(field).nil? }
+  end
+
+  scope :at_cinema, -> { where(seen_at_cinema: true) }
+
+  # The day on the ticket stub: the date entered, else the day it was rated.
+  def stub_date
+    seen_on || created_at&.to_date || Date.current
+  end
+
+  # Oldest first: by day, then showtime, then when it was rated.
+  def stub_sort_key
+    [stub_date, showtime ? showtime.seconds_since_midnight.to_i : 0, created_at || Time.current]
   end
 
   def documentary?
@@ -43,6 +58,16 @@ class Rating < ApplicationRecord
 
   def tidy_review
     self.review = review.to_s.strip.presence
+  end
+
+  def tidy_stub
+    self.cinema = cinema.to_s.strip.presence
+    self.screen = screen.to_s.strip.presence
+  end
+
+  # A cinema trip with no date yet is dated today; it can be changed on the stub.
+  def default_seen_on
+    self.seen_on ||= Date.current if seen_at_cinema?
   end
 
   def not_too_many_na

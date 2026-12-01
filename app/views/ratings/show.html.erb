@@ -32,6 +32,9 @@
       <div class="rating-card-title">
         <h2><%= link_to movie.title, movie_path(@rating.api_id) %></h2>
         <small><%= format_date(movie.release_date) %></small>
+        <% if @rating.seen_at_cinema? %>
+          <span class="rating-chip is-cinema"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Seen at the cinema</span>
+        <% end %>
         <% if @rating.documentary? %>
           <span class="rating-chip">Scored as a documentary</span>
         <% end %>

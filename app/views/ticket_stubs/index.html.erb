@@ -1,0 +1,42 @@
+<% own = @user == current_user %>
+<div class="list-page">
+  <header class="list-head">
+    <h1><%= own ? "Ticket stubs" : "#{@user.username}’s ticket stubs" %></h1>
+    <p><%= pluralize(@total, "film") %> seen at the cinema</p>
+  </header>
+
+  <% if @total.zero? %>
+    <div class="list-empty">
+      <i class="bi bi-ticket-perforated"></i>
+      <p><%= own ? "When you rate a film you saw at the cinema, its ticket stub lands here." : "#{@user.username} hasn’t logged a cinema trip yet." %></p>
+      <% if own %>
+        <%= link_to "Find a film", movies_path, class: "list-empty-btn" %>
+      <% end %>
+    </div>
+  <% else %>
+    <% if @years.size > 1 %>
+      <nav class="stub-years" aria-label="Filter by year">
+        <%= link_to "All", user_ticket_stubs_path(@user), class: "stub-year", "aria-current": (@year ? nil : "page") %>
+        <% @years.each do |year| %>
+          <%= link_to year, user_ticket_stubs_path(@user, year: year), class: "stub-year", "aria-current": (@year == year ? "page" : nil) %>
+        <% end %>
+      </nav>
+    <% end %>
+
+    <div class="stub-list">
+      <% @stubs.each_with_index do |rating, i| %>
+        <% film = @films[rating.api_id] %>
+        <div class="stub-row">
+          <%= link_to user_rating_path(@user, rating), class: "stub stub-paper-#{i % 3}", "aria-label": "#{film&.title || 'Film'}, seen #{rating.stub_date.strftime('%-d %B %Y')}" do %>
+            <%= render "ticket_stubs/stub", rating: rating, film: film, number: @numbers[rating.id] %>
+          <% end %>
+          <% if own %>
+            <%= link_to edit_ticket_stub_path(rating), class: "stub-edit", "aria-label": "Edit ticket stub" do %>
+              <i class="bi bi-pencil" aria-hidden="true"></i> Edit stub
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

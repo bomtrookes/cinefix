@@ -30,6 +30,7 @@ Rails.application.routes.draw do
     resources :follows, only: [:create, :destroy]
     resources :watchlists, only: [:index]
     resources :watched_films, only: [:index]
+    resources :ticket_stubs, only: [:index]
     get 'following', action: :following, controller: 'follows'
     get 'followers', action: :followers, controller: 'follows'
   end
@@ -37,6 +38,7 @@ Rails.application.routes.draw do
   resources :movies, only: [:index, :show]
   resources :people, only: [:show]
   resources :ratings, except: [:destroy]
+  resources :ticket_stubs, only: [:edit, :update]
   resources :watchlists, only: [:index, :create, :destroy]
   resources :watched_films, only: [:index, :create, :destroy]
 
