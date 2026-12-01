@@ -1,10 +1,11 @@
 <%= render layout: "settings/frame", locals: { current: :email } do %>
   <h2 class="settings-heading">Email</h2>
   <%= form_with model: @user, url: email_settings_path, method: :patch, class: "settings-form" do |f| %>
-    <div class="settings-field">
+    <div class="settings-field" data-controller="email-suggest">
       <%= f.label :email %>
-      <%= f.email_field :email, class: "settings-input", autocomplete: "email", required: true %>
-      <%= settings_field_error(@user, :email) %>
+      <%= f.email_field :email, class: "settings-input", autocomplete: "email", required: true,
+                        data: { email_suggest_target: "input" } %>
+      <%= email_field_feedback(@user) %>
     </div>
     <div class="settings-field">
       <%= f.label :current_password %>
