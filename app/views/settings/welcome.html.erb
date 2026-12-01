@@ -1,5 +1,5 @@
 <%# First login for a friend added by an admin: one page, password required,
-    username suggested from their email, photo optional. %>
+    username chosen by them (never taken from their email), photo optional. %>
 <div class="auth-page">
   <div class="auth-card auth-card-wide">
     <h1 class="settings-title">Welcome to Reel<span class="auth-gold">Score</span></h1>
@@ -36,8 +36,8 @@
       </div>
       <div class="settings-field">
         <%= f.label :username %>
-        <%= f.text_field :username, class: "settings-input", autocomplete: "username", required: true %>
-        <%= settings_field_error(@user, :username) || tag.small("This is the name friends see. We've suggested one from your email, so change it if you like.", class: "settings-hint") %>
+        <%= f.text_field :username, class: "settings-input", autocomplete: "off", required: true, placeholder: "e.g. filmfan" %>
+        <%= settings_field_error(@user, :username) || tag.small("This is the name friends see on ReelScore.", class: "settings-hint") %>
       </div>
 
       <%= f.submit "Save and start rating", class: "settings-btn settings-btn-full" %>

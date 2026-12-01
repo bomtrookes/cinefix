@@ -59,7 +59,10 @@ class SettingsController < ApplicationController
   end
 
   def welcome
-    redirect_to root_path unless @user.must_change_password?
+    return redirect_to(root_path) unless @user.must_change_password?
+
+    # Start with an empty box rather than the private placeholder
+    @user.username = "" if @user.username.start_with?(User::PLACEHOLDER_PREFIX)
   end
 
   def update_welcome

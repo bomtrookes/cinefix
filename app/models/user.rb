@@ -36,20 +36,21 @@ class User < ApplicationRecord
       where("LOWER(username) = ?", login.downcase).first
   end
 
-  # A starting username for a friend added by email only, taken from the part
-  # before the @ (jo.smith@gmail.com -> jo.smith). They can change it on
-  # their first login.
-  def self.username_from_email(email)
-    base = email.to_s.split("@").first.to_s.downcase.gsub(/[^a-z0-9._-]/, "").first(20)
-    base = "friend" if base.blank?
-    candidate = base
-    n = 1
-    while exists?(username: candidate)
-      n += 1
-      candidate = "#{base}#{n}"
+  # A private placeholder username for a friend added by email only
+  # ("newfriend-4821"). It never shows any part of their email, and they pick
+  # their real username on their first login.
+  PLACEHOLDER_PREFIX = "newfriend-".freeze
+
+  def self.placeholder_username
+    loop do
+      candidate = "#{PLACEHOLDER_PREFIX}#{SecureRandom.random_number(10_000..99_999)}"
+      return candidate unless exists?(username: candidate)
     end
-    candidate
   end
+
+  # Friends added by email who haven't logged in and finished setting up yet.
+  # They stay out of search and suggestions until they've picked a username.
+  scope :set_up, -> { where(must_change_password: false) }
 
   # Safety net for any path that attaches a photo without AvatarUpload.
   def avatar_is_a_small_photo
