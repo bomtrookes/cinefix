@@ -9,7 +9,7 @@ class Admin::UsersController < ApplicationController
   def create
     @temp_password = SecureRandom.alphanumeric(12)
     @user = User.new(user_params.merge(
-      username: User.username_from_email(user_params[:email]),
+      username: User.placeholder_username,
       password: @temp_password,
       password_confirmation: @temp_password,
       must_change_password: true
