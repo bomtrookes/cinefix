@@ -112,7 +112,7 @@ $cmp-muted: #a7a7a7;
 
 .compare-vs {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 8px;
   margin-top: 14px;
@@ -145,14 +145,6 @@ $cmp-muted: #a7a7a7;
   .is-them & { border-color: $cmp-them; }
 }
 .compare-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.compare-mid {
-  text-align: center;
-  font-size: 12px;
-  color: $cmp-muted;
-  line-height: 1.35;
-  max-width: 5.5rem;
-  b { display: block; font-family: 'Patua One', Georgia, serif; font-weight: 400; font-size: 1.5rem; color: #fff; }
-}
 
 .compare-legend {
   display: flex;
@@ -180,18 +172,6 @@ $cmp-muted: #a7a7a7;
   margin-bottom: 6px;
 }
 .compare-label { font-weight: 600; }
-.split-pill {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: $cmp-ink;
-  background: #e88a7d;
-  border-radius: 999px;
-  padding: 2px 7px;
-  margin-left: 6px;
-  vertical-align: 2px;
-}
 .compare-nums {
   font-variant-numeric: tabular-nums;
   font-weight: 600;

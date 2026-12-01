@@ -7,7 +7,7 @@
   <% end %>
 
   <div class="compare-vs">
-    <% [[current_user, @mine, "You", "is-you"], [@friend, @theirs, @friend.username, "is-them"]].each_with_index do |(person, rating, name, side), i| %>
+    <% [[current_user, @mine, "You", "is-you"], [@friend, @theirs, @friend.username, "is-them"]].each do |person, rating, name, side| %>
       <%= link_to (person == current_user ? user_path(person) : user_rating_path(person, rating)), class: "compare-side #{side}" do %>
         <% if person.avatar.attached? %>
           <%= image_tag person.avatar, alt: "", class: "compare-face" %>
@@ -19,12 +19,6 @@
         <% if rating.seen_at_cinema? %>
           <span class="cinema-pill"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Cinema</span>
         <% end %>
-      <% end %>
-      <% if i.zero? %>
-        <div class="compare-mid">
-          <b><%= @comparison.close_count %> of <%= @comparison.scored_rows.size %></b>
-          within a point
-        </div>
       <% end %>
     <% end %>
   </div>
@@ -40,11 +34,10 @@
 
   <ul class="compare-rows">
     <% @comparison.rows.each do |row| %>
-      <li class="<%= 'is-split' if row.biggest_split %>">
+      <li>
         <div class="compare-row-top">
           <span class="compare-label">
             <%= row.label %>
-            <% if row.biggest_split %><span class="split-pill">Biggest split</span><% end %>
           </span>
           <span class="compare-nums">
             <span class="is-you"><%= row.mine_text %></span>
