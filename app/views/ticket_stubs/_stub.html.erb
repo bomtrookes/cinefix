@@ -1,18 +1,23 @@
-<%# One ticket stub card. Locals: rating, film, number %>
+<%# One ticket. Locals: ticket, film, number, again (seen this film before), rating (or nil) %>
 <span class="stub-main">
   <span class="stub-top"><span>ADMIT ONE</span><span>No. <%= format("%04d", number) %></span></span>
   <span class="stub-title"><%= film&.title || "Unknown film" %></span>
+  <% if again %><span class="stub-again">SEEN AGAIN</span><% end %>
   <span class="stub-meta">
-    <strong><%= rating.stub_date.strftime("%a %-d %b %Y") %></strong>
-    <% if rating.cinema.present? %><span><%= rating.cinema %></span><% end %>
+    <strong><%= ticket.seen_on.strftime("%a %-d %b %Y") %></strong>
+    <% if ticket.cinema.present? %><span><%= ticket.cinema %></span><% end %>
   </span>
 </span>
 <span class="stub-tear">
-  <% if rating.screen.present? %>
-    <span class="stub-screen"><small>SCREEN</small><b><%= rating.screen %></b></span>
+  <% if ticket.screen.present? %>
+    <span class="stub-screen"><small>SCREEN</small><b><%= ticket.screen %></b></span>
   <% end %>
-  <% if rating.showtime.present? %>
-    <span class="stub-time"><%= rating.showtime.strftime("%H:%M") %></span>
+  <% if ticket.showtime.present? %>
+    <span class="stub-time"><%= ticket.showtime.strftime("%H:%M") %></span>
   <% end %>
-  <span class="stub-score"><%= rating.total_score %></span>
+  <% if rating %>
+    <span class="stub-score"><%= rating.total_score %></span>
+  <% else %>
+    <span class="stub-score is-unrated">Not rated</span>
+  <% end %>
 </span>

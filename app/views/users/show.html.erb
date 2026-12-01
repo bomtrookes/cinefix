@@ -46,7 +46,7 @@
         <b><%= @user.watchlists.size %></b><span>Watchlist</span>
       <% end %>
       <%= link_to user_ticket_stubs_path(@user), class: "profile-stat profile-stat-cinema" do %>
-        <b><%= @user.ratings.at_cinema.size %></b><span>Tickets</span>
+        <b><%= @user.tickets.size %></b><span>Tickets</span>
       <% end %>
       <%= link_to user_following_path(@user), class: "profile-stat" do %>
         <b><%= @user.followings.size %></b><span>Following</span>

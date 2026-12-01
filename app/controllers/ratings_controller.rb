@@ -14,7 +14,7 @@ class RatingsController < ApplicationController
     @movie = Tmdb::Movie.detail(params[:rating][:api_id])
     @rating = current_user.ratings.new(rating_params)
     if @rating.save
-      return redirect_to edit_ticket_stub_path(@rating, new: 1) if @rating.seen_at_cinema?
+      return redirect_to edit_ticket_stub_path(ticket_for(@rating), new: 1) if @rating.seen_at_cinema?
 
       redirect_to movie_path(@rating.api_id)
     else
@@ -39,9 +39,9 @@ class RatingsController < ApplicationController
     @movie  = Tmdb::Movie.detail(@rating.api_id)
 
     if @rating.update(rating_params)
-      # Just switched on "Seen at the cinema": offer the ticket stub next
+      # Just switched on "Seen at the cinema": make a ticket and offer its details next
       if @rating.saved_change_to_seen_at_cinema? && @rating.seen_at_cinema?
-        return redirect_to edit_ticket_stub_path(@rating, new: 1)
+        return redirect_to edit_ticket_stub_path(ticket_for(@rating), new: 1)
       end
 
       redirect_to movie_path(@rating.api_id)
@@ -57,6 +57,13 @@ class RatingsController < ApplicationController
   end
 
   private
+
+  # The ticket that goes with ticking "Seen at the cinema". Reuses one made
+  # today for this film (say, added from the film page just before rating).
+  def ticket_for(rating)
+    current_user.tickets.find_by(api_id: rating.api_id, seen_on: Date.current) ||
+      current_user.tickets.create!(api_id: rating.api_id, seen_on: Date.current, from_rating: true)
+  end
 
   def rating_params
     params.require(:rating)

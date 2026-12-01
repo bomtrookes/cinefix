@@ -1,16 +1,23 @@
 <% own = @user == current_user %>
 <div class="list-page">
-  <header class="list-head">
-    <h1><%= own ? "Tickets" : "#{@user.username}’s tickets" %></h1>
-    <p><%= pluralize(@total, "film") %> seen at the cinema</p>
+  <header class="list-head stub-head">
+    <div>
+      <h1><%= own ? "Tickets" : "#{@user.username}’s tickets" %></h1>
+      <p><%= pluralize(@total, "trip") %> to the cinema</p>
+    </div>
+    <% if own %>
+      <%= link_to new_ticket_stub_path, class: "stub-add" do %>
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Add a ticket
+      <% end %>
+    <% end %>
   </header>
 
   <% if @total.zero? %>
     <div class="list-empty">
       <i class="bi bi-ticket-perforated"></i>
-      <p><%= own ? "When you rate a film you saw at the cinema, its ticket lands here." : "#{@user.username} hasn’t logged a cinema trip yet." %></p>
+      <p><%= own ? "Been to the cinema? Add a ticket, or tick “Seen at the cinema” when you rate a film." : "#{@user.username} hasn’t logged a cinema trip yet." %></p>
       <% if own %>
-        <%= link_to "Find a film", movies_path, class: "list-empty-btn" %>
+        <%= link_to "Add a ticket", new_ticket_stub_path, class: "list-empty-btn" %>
       <% end %>
     </div>
   <% else %>
@@ -24,19 +31,38 @@
     <% end %>
 
     <div class="stub-list">
-      <% @stubs.each_with_index do |rating, i| %>
-        <% film = @films[rating.api_id] %>
+      <% @tickets.each_with_index do |ticket, i| %>
+        <% film = @films[ticket.api_id] %>
+        <% number, again = @numbers[ticket.id] %>
+        <% target = ticket.rating ? user_rating_path(@user, ticket.rating) : movie_path(ticket.api_id) %>
         <div class="stub-row">
-          <%= link_to user_rating_path(@user, rating), class: "stub stub-paper-#{i % 3}", "aria-label": "#{film&.title || 'Film'}, seen #{rating.stub_date.strftime('%-d %B %Y')}" do %>
-            <%= render "ticket_stubs/stub", rating: rating, film: film, number: @numbers[rating.id] %>
+          <%= link_to target, class: "stub stub-paper-#{i % 3}", "aria-label": "#{film&.title || 'Film'}, seen #{ticket.seen_on.strftime('%-d %B %Y')}" do %>
+            <%= render "ticket_stubs/stub", ticket: ticket, film: film, number: number, again: again, rating: ticket.rating %>
           <% end %>
           <% if own %>
-            <%= link_to edit_ticket_stub_path(rating), class: "stub-edit", "aria-label": "Edit ticket" do %>
-              <i class="bi bi-pencil" aria-hidden="true"></i> Edit ticket
-            <% end %>
+            <div class="stub-links">
+              <%= link_to edit_ticket_stub_path(ticket), class: "stub-edit" do %>
+                <i class="bi bi-pencil" aria-hidden="true"></i> Edit ticket
+              <% end %>
+              <% unless ticket.rating %>
+                <%= link_to "Rate it ›", new_rating_path(api_id: ticket.api_id), class: "stub-rate" %>
+              <% end %>
+            </div>
           <% end %>
         </div>
       <% end %>
     </div>
   <% end %>
 </div>
+
+<% if @rate_prompt %>
+  <% film = @films[@rate_prompt.api_id] || FilmDetail.for([@rate_prompt.api_id])[@rate_prompt.api_id] %>
+  <div class="stub-sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="rate-prompt-title">
+    <div class="stub-sheet">
+      <h2 id="rate-prompt-title">Ticket saved <i class="bi bi-ticket-perforated" aria-hidden="true"></i></h2>
+      <p>You haven’t rated <strong><%= film&.title || "this film" %></strong> yet. Rate it now while it’s fresh?</p>
+      <%= link_to "Rate it now", new_rating_path(api_id: @rate_prompt.api_id), class: "rate-save stub-sheet-go" %>
+      <%= link_to "Not now", user_ticket_stubs_path(current_user), class: "rate-cancel stub-sheet-skip" %>
+    </div>
+  </div>
+<% end %>

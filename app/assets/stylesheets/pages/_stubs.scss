@@ -31,8 +31,42 @@ $s-mono: "Courier New", Courier, monospace;
 
 .stub-list { display: flex; flex-direction: column; gap: 16px; }
 .stub-row { display: flex; flex-direction: column; gap: 6px; }
+.stub-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.stub-add {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: $s-gold;
+  color: $s-ink;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  &:hover, &:focus-visible { color: $s-ink; filter: brightness(1.05); }
+}
+.stub-links { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.stub-rate { font-size: 13px; font-weight: 600; color: $s-gold; text-decoration: none; padding: 4px 2px; }
+.stub-again {
+  align-self: flex-start;
+  font-family: $s-mono;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 5px;
+  transform: rotate(-4deg);
+}
+.stub-score.is-unrated { font-family: inherit; font-size: 11px; font-weight: 600; padding: 3px 8px; }
 .stub-edit {
-  align-self: flex-end;
   font-size: 13px;
   color: $s-muted;
   text-decoration: none;
@@ -133,6 +167,7 @@ $s-mono: "Courier New", Courier, monospace;
 }
 
 // Stub form (after saving a cinema rating, or editing later)
+.stub-form-page { padding: 16px 16px 40px; }
 .stub-form-page .list-head { margin-top: 8px; }
 .stub-preview { margin: 4px 0 20px; }
 .stub-form { display: flex; flex-direction: column; gap: 14px; }
@@ -161,4 +196,87 @@ $s-mono: "Courier New", Courier, monospace;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+// Add a ticket: film search and the picked film
+.stub-search {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  label { grid-column: 1 / -1; font-weight: 600; font-size: 14px; margin: 0; }
+  input {
+    min-height: 44px;
+    background: $s-panel;
+    color: #fff;
+    border: 1px solid $s-line;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 16px;
+    &:focus { outline: none; border-color: $s-gold; }
+  }
+  .rate-save { padding: 0 18px; flex: none; }
+}
+.stub-none { color: $s-muted; margin-top: 16px; }
+.stub-results {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  li + li { border-top: 1px solid #262626; }
+  a { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: #fff; text-decoration: none; }
+  a:hover .stub-picked-title strong { color: $s-gold; }
+}
+.stub-picked {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  margin-bottom: 14px;
+  background: $s-panel;
+  border: 1px solid $s-gold;
+  border-radius: 12px;
+}
+.stub-picked-poster { width: 40px; aspect-ratio: 2 / 3; border-radius: 4px; background: #333; object-fit: cover; flex: none; }
+.stub-picked-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  strong { font-size: 15px; }
+  small { color: $s-muted; font-size: 12px; }
+}
+.stub-picked-change { color: $s-gold; font-size: 13px; text-decoration: none; padding: 4px; }
+.stub-yours {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(242, 182, 50, .1);
+  font-size: 14px;
+  b { font-family: 'Patua One', Georgia, serif; font-weight: 400; color: $s-gold; font-size: 1.2rem; }
+}
+.stub-delete { background: none; border: 0; }
+
+// "Rate it now?" after saving a ticket for an unrated film
+.stub-sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, .55);
+}
+.stub-sheet {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: #1c1c1c;
+  border-top: 1px solid $s-line;
+  border-radius: 20px 20px 0 0;
+  h2 { font-family: 'Patua One', Georgia, serif; font-weight: 400; font-size: 1.4rem; margin: 0; }
+  p { margin: 0; color: $s-muted; font-size: 14px; line-height: 1.45; strong { color: #fff; } }
+  .stub-sheet-go { text-align: center; text-decoration: none; }
+  .stub-sheet-skip { text-align: center; }
 }

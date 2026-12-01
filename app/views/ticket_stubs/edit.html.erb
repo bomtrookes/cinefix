@@ -1,44 +1,29 @@
 <div class="rate-page stub-form-page">
   <div class="list-head">
     <h1><%= @fresh ? "Add your ticket" : "Edit ticket" %></h1>
-    <p><%= @fresh ? "Rating saved. Add where you saw it, or skip and fill it in later." : "Everything here is optional." %></p>
+    <p><%= @fresh ? "Rating saved. Add where you saw it, or skip and fill it in later." : "Everything except the date is optional." %></p>
   </div>
 
   <div class="stub stub-paper-0 stub-preview" aria-hidden="true">
-    <%= render "ticket_stubs/stub", rating: @stub, film: @film, number: stub_number(@stub) %>
+    <%= render "ticket_stubs/stub", ticket: @ticket, film: @film, number: ticket_number(@ticket), again: false, rating: @ticket.rating %>
   </div>
 
-  <%= form_with model: @stub, url: ticket_stub_path(@stub, new: (@fresh ? 1 : nil)), method: :patch, class: "rate-form stub-form" do |f| %>
-    <% if @stub.errors.any? %>
-      <div class="rate-errors"><%= @stub.errors.full_messages.to_sentence %></div>
-    <% end %>
-
-    <div class="stub-field">
-      <%= f.label :seen_on, "Date seen" %>
-      <%= f.date_field :seen_on, value: @stub.stub_date, max: Date.current %>
-    </div>
-    <div class="stub-field">
-      <%= f.label :cinema do %>Cinema <span class="rate-optional">optional</span><% end %>
-      <%= f.text_field :cinema, maxlength: 100, placeholder: "e.g. Odeon Leicester Square", autocomplete: "off" %>
-    </div>
-    <div class="stub-field-pair">
-      <div class="stub-field">
-        <%= f.label :screen do %>Screen <span class="rate-optional">optional</span><% end %>
-        <%= f.text_field :screen, maxlength: 30, placeholder: "e.g. 4 or IMAX", autocomplete: "off" %>
-      </div>
-      <div class="stub-field">
-        <%= f.label :showtime do %>Showtime <span class="rate-optional">optional</span><% end %>
-        <%= f.time_field :showtime, value: @stub.showtime&.strftime("%H:%M") %>
-      </div>
-    </div>
-
+  <%= form_with model: @ticket, url: ticket_stub_path(@ticket, new: (@fresh ? 1 : nil)), method: :patch, class: "rate-form stub-form" do |f| %>
+    <%= render "ticket_stubs/fields", f: f, ticket: @ticket %>
     <div class="rate-actions">
       <%= f.submit "Save ticket", class: "rate-save" %>
       <% if @fresh %>
-        <%= link_to "Skip", movie_path(@stub.api_id), class: "rate-cancel" %>
+        <%= link_to "Skip", movie_path(@ticket.api_id), class: "rate-cancel" %>
       <% else %>
         <%= link_to "Cancel", user_ticket_stubs_path(current_user), class: "rate-cancel" %>
       <% end %>
+    </div>
+  <% end %>
+
+  <% unless @fresh %>
+    <div class="rate-delete-wrap">
+      <%= button_to "Delete this ticket", ticket_stub_path(@ticket), method: :delete, class: "rate-delete stub-delete",
+                    form: { data: { turbo_confirm: "Delete this ticket?" } } %>
     </div>
   <% end %>
 </div>
