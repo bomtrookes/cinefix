@@ -258,12 +258,18 @@ $rate-muted: #a7a7a7;
   &.is-rated { background: $rate-panel; color: #fff; border: 1px solid $rate-gold; }
   &.is-rated:hover { color: #fff; }
 }
+// Rated: score with an edit pencil, "Your score" underneath
+.rate-cta.is-rated { flex-direction: column; gap: 0; padding: 4px 8px; min-width: 0; }
+.rate-cta-top { display: inline-flex; align-items: center; gap: 6px; line-height: 1.1; }
+.rate-cta-label { font-size: 12px; font-weight: 500; color: #a7a7a7; white-space: nowrap; }
+.rate-cta-edit { flex: none; color: $rate-gold; }
 .rate-cta-score {
   font-family: 'Patua One', Georgia, serif;
   font-size: 1.3rem;
   color: $rate-gold;
 }
 .movie-toggle-form { display: flex; margin: 0; }
+a.movie-toggle { text-decoration: none; }
 .movie-toggle {
   display: flex;
   flex-direction: column;
