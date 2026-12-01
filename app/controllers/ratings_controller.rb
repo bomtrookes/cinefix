@@ -14,7 +14,7 @@ class RatingsController < ApplicationController
     @movie = Tmdb::Movie.detail(params[:rating][:api_id])
     @rating = current_user.ratings.new(rating_params)
     if @rating.save
-      redirect_to movie_path(@rating.api_id), notice: "Rating saved and marked as watched"
+      redirect_to movie_path(@rating.api_id)
     else
       render :new, status: :unprocessable_entity
     end
@@ -37,7 +37,7 @@ class RatingsController < ApplicationController
     @movie  = Tmdb::Movie.detail(@rating.api_id)
 
     if @rating.update(rating_params)
-      redirect_to movie_path(@rating.api_id), notice: "Rating updated"
+      redirect_to movie_path(@rating.api_id)
     else
       render :edit, status: :unprocessable_entity
     end
@@ -46,7 +46,7 @@ class RatingsController < ApplicationController
   def destroy
     @rating = current_user.ratings.find_by(api_id: params[:id])
     @rating&.destroy
-    redirect_to user_path(current_user), notice: "Rating deleted"
+    redirect_to user_path(current_user)
   end
 
   private

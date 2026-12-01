@@ -11,12 +11,12 @@ class WatchedFilmsController < ApplicationController
 
   def watched
     current_user.watched_films.create(api_id: params[:api_id], watched: true)
-    redirect_to movie_path(params[:api_id]), notice: "Marked as watched"
+    redirect_to movie_path(params[:api_id])
   end
 
   def unwatch
     current_user.watched_films.find_by(api_id: params[:api_id])&.destroy
-    redirect_to movie_path(params[:api_id]), notice: "Removed from watched"
+    redirect_to movie_path(params[:api_id])
   end
 
 end
