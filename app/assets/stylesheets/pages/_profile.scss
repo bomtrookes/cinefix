@@ -367,3 +367,18 @@ $p-serif: 'Patua One', Georgia, serif;
   font-variant-numeric: tabular-nums;
   @media (min-width: 768px) { font-size: 24px; }
 }
+
+// Settings: a small gear in the top right of your own profile
+.profile-head.has-gear { position: relative; padding-right: 40px; }
+.profile-gear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #a7a7a7;
+  &:hover, &:focus-visible { color: #f2b632; background: #2a2a2a; }
+}

@@ -51,3 +51,6 @@
   &.is-on { background: #f2b632; }
   &.is-on::after { left: 21px; background: #141414; }
 }
+
+// Letterboxd Companion offer on the first-login welcome page
+.welcome-letterboxd { margin: 4px 0 8px; }

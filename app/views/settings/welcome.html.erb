@@ -40,6 +40,15 @@
         <%= settings_field_error(@user, :username) || tag.small("This is the name friends see on ReelScore.", class: "settings-hint") %>
       </div>
 
+      <label class="rate-cinema welcome-letterboxd">
+        <%= f.check_box :letterboxd_companion, { class: "rate-cinema-input", checked: @user.letterboxd_companion? || !request.patch? } %>
+        <span class="rate-cinema-text">
+          <strong>Use Letterboxd too?</strong>
+          <small>Turn on Letterboxd Companion to see each score in Letterboxd stars, with a link to log it there. You can always turn this off in Settings.</small>
+        </span>
+        <span class="rate-cinema-switch" aria-hidden="true"></span>
+      </label>
+
       <%= f.submit "Save and start rating", class: "settings-btn settings-btn-full" %>
     <% end %>
     <%= link_to "Log out", destroy_user_session_path, class: "auth-quiet", data: { turbo_method: :delete } %>

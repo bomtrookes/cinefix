@@ -197,3 +197,16 @@ body.menu-open { overflow: hidden; }
   font-weight: 600;
   &:hover, &:focus { color: $n-ink; filter: brightness(1.05); }
 }
+
+// Settings gear beside Log out in the menu
+.site-menu-gear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $n-line;
+  border-radius: 12px;
+  color: $n-muted;
+  &:hover, &:focus-visible { color: #f2b632; }
+}
