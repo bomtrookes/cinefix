@@ -1,0 +1,75 @@
+<div class="compare-page">
+  <%= link_to movie_path(@movie.id), class: "compare-film" do %>
+    <% if @movie.poster_path.present? %>
+      <%= image_tag "https://www.themoviedb.org/t/p/w185#{@movie.poster_path}", alt: "", class: "compare-poster" %>
+    <% end %>
+    <span><strong><%= @movie.title %></strong><small><%= format_date(@movie.release_date) %></small></span>
+  <% end %>
+
+  <div class="compare-vs">
+    <% [[current_user, @mine, "You", "is-you"], [@friend, @theirs, @friend.username, "is-them"]].each_with_index do |(person, rating, name, side), i| %>
+      <%= link_to (person == current_user ? user_path(person) : user_rating_path(person, rating)), class: "compare-side #{side}" do %>
+        <% if person.avatar.attached? %>
+          <%= image_tag person.avatar, alt: "", class: "compare-face" %>
+        <% else %>
+          <img src="<%= @default %>" alt="" class="compare-face">
+        <% end %>
+        <strong><%= rating.total_score %></strong>
+        <span class="compare-name"><%= name %></span>
+        <% if rating.seen_at_cinema? %>
+          <span class="cinema-pill"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Cinema</span>
+        <% end %>
+      <% end %>
+      <% if i.zero? %>
+        <div class="compare-mid">
+          <b><%= @comparison.close_count %> of <%= @comparison.scored_rows.size %></b>
+          within a point
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="compare-legend">
+    <span><i class="is-you"></i>You</span>
+    <span><i class="is-them"></i><%= @friend.username %></span>
+  </div>
+
+  <% if @comparison.different_types? %>
+    <p class="compare-note">One of you scored this as a documentary, so the category names follow your rating.</p>
+  <% end %>
+
+  <ul class="compare-rows">
+    <% @comparison.rows.each do |row| %>
+      <li class="<%= 'is-split' if row.biggest_split %>">
+        <div class="compare-row-top">
+          <span class="compare-label">
+            <%= row.label %>
+            <% if row.biggest_split %><span class="split-pill">Biggest split</span><% end %>
+          </span>
+          <span class="compare-nums">
+            <span class="is-you"><%= row.mine_text %></span>
+            <span class="sep">·</span>
+            <span class="is-them"><%= row.theirs_text %></span>
+          </span>
+        </div>
+        <span class="compare-bar is-you"><span style="width: <%= (row.mine || 0) * 10 %>%"></span></span>
+        <span class="compare-bar is-them"><span style="width: <%= (row.theirs || 0) * 10 %>%"></span></span>
+      </li>
+    <% end %>
+  </ul>
+
+  <% [[@mine, "Your review", "is-you"], [@theirs, "#{@friend.username}'s review", "is-them"]].each do |rating, heading, side| %>
+    <% next if rating.review.blank? %>
+    <div class="compare-review <%= side %>">
+      <b><%= heading %></b>
+      <% if rating.spoilers? %>
+        <details>
+          <summary>Contains spoilers. Tap to read.</summary>
+          <%= simple_format(h(rating.review)) %>
+        </details>
+      <% else %>
+        <%= simple_format(h(rating.review)) %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

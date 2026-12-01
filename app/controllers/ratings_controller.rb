@@ -61,10 +61,7 @@ class RatingsController < ApplicationController
   def rating_params
     params.require(:rating)
       .permit(
-        :story, :acting, :dialog,
-        :cinematography, :soundtrack,
-        :style, :pacing, :originality,
-        :characters, :enjoyment, :api_id,
+        *RatingCategories::FIELDS, :api_id,
         :review, :spoilers, :film_type, :seen_at_cinema)
       .tap do |permitted|
         # An N/A category arrives as an empty string; store it as nil

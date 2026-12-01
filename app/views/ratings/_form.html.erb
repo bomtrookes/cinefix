@@ -50,7 +50,8 @@
     <div class="rate-cats">
       <% RatingCategories::FIELDS.each do |field| %>
         <% score = @rating.public_send(field) %>
-        <% na = @rating.persisted? && score.nil? %>
+        <% na_allowed = RatingCategories.na_allowed?(field) %>
+        <% na = na_allowed && @rating.persisted? && score.nil? %>
         <% label, hint = current_set[field] %>
         <div class="rate-cat<%= ' is-na' if na %>"
              data-form-target="row"
@@ -61,9 +62,11 @@
           <div class="rate-cat-top">
             <%= f.label field, label, data: { form_target: "label" } %>
             <div class="rate-cat-right">
-              <button type="button" class="rate-na" data-form-target="na"
-                      data-action="form#toggleNa" aria-pressed="<%= na %>"
-                      title="Doesn't apply to this film">N/A</button>
+              <% if na_allowed %>
+                <button type="button" class="rate-na" data-form-target="na"
+                        data-action="form#toggleNa" aria-pressed="<%= na %>"
+                        title="Doesn't apply to this film">N/A</button>
+              <% end %>
               <span class="rate-val" data-form-target="value"><%= na ? "–" : (score || 5) %></span>
             </div>
           </div>

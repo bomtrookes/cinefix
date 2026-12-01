@@ -27,6 +27,15 @@ class MoviesController < ApplicationController
  def show
   @user = current_user
   @rating = current_user&.ratings&.find_by(api_id: params[:id])
+  @friend_ratings = if current_user
+    Rating.where(api_id: params[:id], user_id: current_user.followings.select(:id))
+          .includes(user: { avatar_attachment: :blob })
+          .order(updated_at: :desc)
+          .limit(20)
+  else
+    Rating.none
+  end
+  @default = helpers.asset_path("default-user.jpg")
   @watchlist = Watchlist.new
   @movie = Tmdb::Movie.detail(params[:id])
 

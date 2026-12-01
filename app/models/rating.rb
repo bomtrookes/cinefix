@@ -27,7 +27,12 @@ class Rating < ApplicationRecord
   end
 
   def na_count
-    RatingCategories::FIELDS.count { |field| public_send(field).nil? }
+    RatingCategories::FIELDS.count { |field| RatingCategories.na_allowed?(field) && public_send(field).nil? }
+  end
+
+  # A blank score on a slider that can't be N/A (Impact on an older rating).
+  def unrated?(field)
+    public_send(field).nil? && !RatingCategories.na_allowed?(field)
   end
 
   scope :at_cinema, -> { where(seen_at_cinema: true) }
