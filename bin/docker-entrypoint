@@ -6,6 +6,11 @@ if [ -z "${LD_PRELOAD+x}" ]; then
     export LD_PRELOAD
 fi
 
+# Remove a stale Puma PID file left behind by an unclean shutdown (e.g. power
+# loss or a host reboot), otherwise Rails refuses to boot with
+# "A server is already running" and the container crash-loops.
+rm -f /rails/tmp/pids/server.pid
+
 # If running the rails server then create or migrate existing database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
