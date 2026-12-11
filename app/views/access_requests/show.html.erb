@@ -1,0 +1,15 @@
+<div class="auth-page">
+  <div class="auth-card auth-center">
+    <span class="auth-tick" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+    </span>
+    <h1 class="settings-title">Thanks, <%= @access_request.name.split.first %></h1>
+    <% if @access_request.already_member? %>
+      <p class="auth-lead">That email already has a ReelScore account. You can log in, or use "Forgot password?" if you can't remember it.</p>
+      <%= link_to "Log in", new_user_session_path, class: "settings-btn settings-btn-full" %>
+    <% else %>
+      <p class="auth-lead">Your request has been sent. When your account is ready you'll get an email at <strong><%= @access_request.email %></strong> with a temporary password.</p>
+      <%= link_to "Browse films while you wait", movies_path, class: "settings-btn settings-btn-full settings-btn-outline" %>
+    <% end %>
+  </div>
+</div>

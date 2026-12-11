@@ -1,0 +1,34 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1 class="settings-title">Request access</h1>
+    <p class="auth-lead">Tell me who you are and I'll set you up. Your email is only used for your account.</p>
+
+    <%= form_with model: @access_request, url: access_requests_path, class: "settings-form", data: { turbo: false } do |f| %>
+      <div class="settings-field">
+        <%= f.label :name, "Your name" %>
+        <%= f.text_field :name, class: "settings-input", required: true, maxlength: 80,
+                         autofocus: true, autocomplete: "name" %>
+        <%= settings_field_error(@access_request, :name) %>
+      </div>
+      <div class="settings-field" data-controller="email-suggest">
+        <%= f.label :email %>
+        <%= f.email_field :email, class: "settings-input", required: true, autocomplete: "email",
+                          autocapitalize: "none", spellcheck: false, data: { email_suggest_target: "input" } %>
+        <%= email_field_feedback(@access_request) %>
+      </div>
+      <div class="settings-field">
+        <%= f.label :note do %>Anything you'd like to add <span class="auth-optional">(optional)</span><% end %>
+        <%= f.text_area :note, class: "settings-input auth-textarea", rows: 3, maxlength: 1000,
+                        placeholder: "How do you know me, what do you watch…" %>
+      </div>
+      <%# Spam trap: hidden from people, bots fill it in %>
+      <div class="auth-trap" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+      </div>
+      <%= f.submit "Send request", class: "settings-btn settings-btn-full" %>
+    <% end %>
+
+    <p class="auth-note auth-center">Already have an account? <%= link_to "Log in", new_user_session_path, class: "settings-link" %></p>
+  </div>
+</div>

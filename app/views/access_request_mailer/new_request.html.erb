@@ -1,0 +1,19 @@
+<div style="background:#161616;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;">
+  <div style="max-width:480px;margin:0 auto;background:#222222;border:1px solid #3a3a3a;border-radius:14px;padding:28px 24px;color:#ffffff;">
+    <p style="margin:0 0 20px;font-family:'Patua One',Georgia,serif;font-size:24px;">Reel<span style="color:#f2b632;">Score</span></p>
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.55;">Someone would like a ReelScore account.</p>
+    <table style="width:100%;margin:0 0 22px;background:#161616;border:1px solid #3a3a3a;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6;color:#ffffff;">
+      <tr><td style="color:#a7a7a7;width:70px;vertical-align:top;">Name</td><td><strong><%= @access_request.name %></strong></td></tr>
+      <tr><td style="color:#a7a7a7;vertical-align:top;">Email</td><td><strong><%= @access_request.email %></strong></td></tr>
+      <% if @access_request.note.present? %>
+        <tr><td style="color:#a7a7a7;vertical-align:top;">Note</td><td><%= simple_format(@access_request.note, {}, wrapper_tag: "span") %></td></tr>
+      <% end %>
+      <tr><td style="color:#a7a7a7;vertical-align:top;">Sent</td><td><%= @access_request.created_at.in_time_zone("London").strftime("%-d %b, %-l:%M %p") %></td></tr>
+    </table>
+    <p style="margin:0 0 18px;">
+      <%= link_to "Add #{@access_request.name.split.first} as a friend", @add_url,
+                  style: "display:inline-block;background:#f2b632;color:#161616;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;" %>
+    </p>
+    <p style="margin:0;font-size:13px;line-height:1.5;color:#a7a7a7;">The button opens Add a friend with their email filled in. Reply to this email to talk to them.</p>
+  </div>
+</div>

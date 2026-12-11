@@ -85,6 +85,7 @@ class RatingsController < ApplicationController
 
   def set_user
     @user = User.find(params[:user_id])
+    require_visible_profile(@user)
   end
 
 end

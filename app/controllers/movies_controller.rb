@@ -9,7 +9,7 @@ class MoviesController < ApplicationController
       # TMDB orders by popularity; SearchRank moves close name matches to the top.
       @movies = SearchRank.sort(Array(Tmdb::Search.movie(@query)["results"]).first(20), @query) { |m| [m.title, m.original_title] }
       @people = SearchRank.sort(Array(Tmdb::Search.person(@query)["results"]).first(20), @query, &:name)
-      @users  = SearchRank.sort(User.set_up.search_users(@query).limit(20).to_a, @query, &:username)
+      @users  = SearchRank.sort(listable_users.search_users(@query).limit(20).to_a, @query, &:username)
 
       movie_ids = @movies.map(&:id)
       if current_user
@@ -68,11 +68,16 @@ class MoviesController < ApplicationController
   # Most active raters the current user doesn't already follow
   def suggested_users
     excluded = @following_ids + [current_user&.id].compact
-    User.set_up.where.not(id: excluded)
+    listable_users.where.not(id: excluded)
         .left_joins(:ratings)
         .group("users.id")
         .order(Arel.sql("COUNT(ratings.id) DESC"))
         .limit(4)
+  end
+
+  # Members who can appear in search: visitors only see public profiles
+  def listable_users
+    user_signed_in? ? User.set_up : User.set_up.where(public_profile: true)
   end
 
   def movie_params

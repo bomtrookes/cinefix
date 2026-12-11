@@ -29,7 +29,7 @@
       </div>
 
       <div class="profile-actions">
-        <% if own %>
+        <% if own || !user_signed_in? %>
         <% elsif @following %>
           <%= button_to "Unfollow", user_follow_path(@user), method: :delete, class: "profile-btn profile-btn-ghost" %>
         <% else %>

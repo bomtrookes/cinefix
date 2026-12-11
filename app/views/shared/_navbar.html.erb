@@ -68,6 +68,7 @@
     <% else %>
       <div class="site-menu-guest">
         <%= link_to "Log in", new_user_session_path, class: "site-menu-login" %>
+        <%= link_to "Request access", new_access_request_path, class: "site-menu-request" %>
       </div>
     <% end %>
   </nav>

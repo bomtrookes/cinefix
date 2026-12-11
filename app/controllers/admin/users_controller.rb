@@ -3,7 +3,7 @@ class Admin::UsersController < ApplicationController
   before_action :require_admin
 
   def new
-    @user = User.new
+    @user = User.new(email: params[:email].to_s.strip.presence)
   end
 
   def create

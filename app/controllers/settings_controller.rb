@@ -64,6 +64,13 @@ class SettingsController < ApplicationController
     redirect_back fallback_location: settings_path
   end
 
+  # Public profile switch: visitors without an account can see a public
+  # profile and its lists. Everyone starts private.
+  def update_public_profile
+    current_user.update_column(:public_profile, params[:on] == "true")
+    redirect_back fallback_location: settings_path
+  end
+
   def welcome
     return redirect_to(root_path) unless @user.must_change_password?
 

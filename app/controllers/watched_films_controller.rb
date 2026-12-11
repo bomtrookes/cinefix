@@ -3,6 +3,7 @@ class WatchedFilmsController < ApplicationController
 
   def index
     @user = User.find(params[:user_id])
+    require_visible_profile(@user)
     @watched_films = WatchedFilm.where(user_id: @user.id).order(created_at: :desc).to_a
     @films = FilmDetail.for(@watched_films.map(&:api_id))
     @scores = @user.ratings.where(api_id: @watched_films.map(&:api_id))
