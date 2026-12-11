@@ -1,0 +1,9 @@
+Someone would like a ReelScore account.
+
+Name:  <%= @access_request.name %>
+Email: <%= @access_request.email %>
+<% if @access_request.note.present? %>Note:  <%= @access_request.note %>
+<% end %>
+Add them as a friend: <%= @add_url %>
+
+Reply to this email to talk to them.

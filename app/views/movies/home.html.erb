@@ -8,6 +8,12 @@
     <div>
       <h1>R<small>EEL</small><span class="wordmark-gold">S<small>CORE</small></span></h1>
       <h2>Watch. Love. Rate.</h2>
+      <% unless user_signed_in? %>
+        <div class="home-ctas">
+          <%= link_to "Browse films", movies_path, class: "home-cta" %>
+          <%= link_to "Request access", new_access_request_path, class: "home-cta home-cta-outline" %>
+        </div>
+      <% end %>
     </div>
   </main>
 </div>

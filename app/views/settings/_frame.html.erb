@@ -32,6 +32,13 @@
         <span class="settings-row-text"><strong>Letterboxd Companion</strong><small>Show your score in Letterboxd stars</small></span>
         <span class="settings-switch <%= 'is-on' if on %>" aria-hidden="true"></span>
       <% end %>
+      <% is_public = current_user.public_profile? %>
+      <%= link_to public_profile_settings_path(on: !is_public), class: "settings-row settings-toggle-row",
+                  data: { turbo_method: :patch }, role: "switch", aria: { checked: is_public } do %>
+        <span class="settings-row-icon"><i class="bi <%= is_public ? 'bi-globe2' : 'bi-lock' %>" aria-hidden="true"></i></span>
+        <span class="settings-row-text"><strong>Public profile</strong><small><%= is_public ? "Anyone can see your profile" : "Only members can see your profile" %></small></span>
+        <span class="settings-switch <%= 'is-on' if is_public %>" aria-hidden="true"></span>
+      <% end %>
     </div>
     <div class="settings-delete" data-controller="reveal"
          data-reveal-more-value="Delete my account" data-reveal-less-value="Keep my account">

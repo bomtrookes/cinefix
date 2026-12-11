@@ -23,6 +23,13 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # Logged-out visitors only see profiles (and their ratings and lists) that
+  # the owner switched to public in Settings. Members see everyone.
+  def require_visible_profile(user)
+    authenticate_user! unless user_signed_in? || user.public_profile?
+  end
+
   def require_password_change
     return unless user_signed_in? && current_user.must_change_password?
     return if devise_controller?

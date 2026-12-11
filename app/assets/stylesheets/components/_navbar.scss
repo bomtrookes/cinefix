@@ -187,6 +187,17 @@ body.menu-open { overflow: hidden; }
 .site-menu-guest {
   margin: auto 16px 20px;
 }
+.site-menu-request {
+  display: block;
+  margin-top: 10px;
+  padding: 13px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid $n-gold;
+  color: $n-gold;
+  font-weight: 600;
+  &:hover, &:focus { color: $n-gold; background: rgba(242, 182, 50, 0.1); }
+}
 .site-menu-login {
   display: block;
   padding: 14px;

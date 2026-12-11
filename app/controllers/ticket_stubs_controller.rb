@@ -2,11 +2,12 @@
 # be added on its own (seeing a film again, or before rating it), or comes
 # from ticking "Seen at the cinema" on the rating form.
 class TicketStubsController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user!, except: :index
   before_action :set_ticket, only: [:edit, :update, :destroy]
 
   def index
     @user = User.find(params[:user_id])
+    require_visible_profile(@user)
     all = @user.tickets.to_a
     @numbers = Ticket.numbering(all)
     @years = all.map { |t| t.seen_on.year }.uniq.sort.reverse
@@ -19,7 +20,7 @@ class TicketStubsController < ApplicationController
     @tickets.each { |t| t.rating = @scores[t.api_id] }
 
     # Just saved a ticket for a film they haven't rated: offer to rate it
-    @rate_prompt = current_user.tickets.find_by(id: params[:rate]) if @user == current_user && params[:rate]
+    @rate_prompt = current_user.tickets.find_by(id: params[:rate]) if user_signed_in? && @user == current_user && params[:rate]
     @rate_prompt = nil if @rate_prompt&.rating
   end
 

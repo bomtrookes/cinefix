@@ -81,3 +81,29 @@ main {
     color: white;
   }
 }
+
+.home-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.home-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid #f2b632;
+  background: #f2b632;
+  color: #161616;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover, &:focus-visible { color: #161616; filter: brightness(1.08); }
+}
+.home-cta-outline {
+  background: rgba(0, 0, 0, 0.35);
+  color: #f2b632;
+  &:hover, &:focus-visible { color: #161616; background: #f2b632; filter: none; }
+}

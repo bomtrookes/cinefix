@@ -28,5 +28,9 @@
       <% end %>
       <%= f.submit "Log in", class: "settings-btn settings-btn-full" %>
     <% end %>
+
+    <div class="auth-or">No account yet?</div>
+    <p class="auth-dev">This app is still in development, if you would be interested in trying it out then click "Request Access" and I will create you an account and send you a temporary password</p>
+    <%= link_to "Request Access", new_access_request_path, class: "settings-btn settings-btn-full settings-btn-outline" %>
   </div>
 </div>

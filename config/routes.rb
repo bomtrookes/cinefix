@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   patch "settings/password",       to: "settings#update_password"
   post  "settings/password/reset", to: "settings#send_reset_link", as: :reset_link_settings
   patch "settings/letterboxd",      to: "settings#update_letterboxd", as: :letterboxd_settings
+  patch "settings/public-profile",  to: "settings#update_public_profile", as: :public_profile_settings
   get   "welcome",                 to: "settings#welcome",         as: :welcome
   patch "welcome",                 to: "settings#update_welcome"
 
@@ -46,6 +47,8 @@ Rails.application.routes.draw do
   resources :watched_films, only: [:index, :create, :destroy]
 
   resources :feedbacks, only: [:new, :create]
+  resources :access_requests, only: [:new, :create], path: "request-access"
+  get "request-access/sent", to: "access_requests#show", as: :access_request
 
   namespace :admin do
     resources :users, only: [:new, :create]

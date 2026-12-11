@@ -310,3 +310,42 @@ $s-serif: 'Patua One', Georgia, serif;
   padding: 12px 14px;
   code { color: $s-gold; font-size: 1.3rem; letter-spacing: .04em; overflow-wrap: anywhere; }
 }
+
+// ---------- Request access ----------
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #777;
+  font-size: 13px;
+  &::before, &::after { content: ""; flex: 1; border-top: 1px solid #2e2e2e; }
+}
+.auth-dev {
+  margin: 0;
+  background: $s-card;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #cfcfcf;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.settings-btn-outline {
+  background: transparent;
+  color: $s-gold;
+  &:hover, &:focus-visible { background: $s-gold; color: $s-ink; filter: none; }
+}
+.auth-center { text-align: center; align-items: center; }
+.auth-optional { color: #777; }
+.auth-textarea { min-height: 84px; resize: vertical; }
+.auth-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.auth-tick {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid $s-gold;
+  color: $s-gold;
+  display: grid;
+  place-items: center;
+  margin-top: 24px;
+}
